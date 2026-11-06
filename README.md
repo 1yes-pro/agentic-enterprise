@@ -73,7 +73,7 @@ flowchart LR
 | 6 | [Контракт с поведением](docs/06-contract.md) | 13 | [Риски и антипаттерны](docs/13-risks.md) |
 | 7 | [Адаптер](docs/07-adapter.md) | 14 | [Словарь и истоки](docs/14-glossary.md) |
 
-Примеры – [examples/](examples/): контракт операции, политика доступа, инструкция агенту, скелет адаптера 1С.
+Примеры: [контракт операции](examples/contract-operation.yaml) (OpenAPI + поведение) · [политики доступа](examples/policy.cedar) (Cedar).
 
 ## 1Yes
 

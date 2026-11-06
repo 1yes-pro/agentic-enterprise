@@ -1,0 +1,64 @@
+# Пример контракта операции: OpenAPI 3.1 + поведение системы (x-behavior).
+# Условная конфигурация 1С; имена метаданных – для иллюстрации.
+openapi: 3.1.0
+info:
+  title: Продажи
+  version: 1.0.0
+paths:
+  /sales/orders/draft:
+    post:
+      operationId: createSalesOrderDraft
+      summary: Создать заказ клиента черновиком
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [partner, items]
+              properties:
+                partner: { type: string, description: "Клиент (ссылка)" }
+                agreement: { type: string, description: "Соглашение с клиентом" }
+                warehouse: { type: string, description: "Склад" }
+                items:
+                  type: array
+                  items:
+                    type: object
+                    required: [product, quantity]
+                    properties:
+                      product: { type: string }
+                      quantity: { type: number, exclusiveMinimum: 0 }
+      responses:
+        "201":
+          description: Черновик создан
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id: { type: string }
+                  number: { type: string }
+        "422":
+          description: Система отвергла запрос (см. x-behavior.rejects)
+      x-behavior:
+        dataClass: commercial              # для шлюза к моделям и каналов
+        idempotencyKey: header:Idempotency-Key
+        rights:
+          role: ДобавлениеИзменениеЗаказовКлиентов
+          rowLevel: "клиенты своего подразделения"
+        options:                           # настройки, меняющие поведение
+          - name: ИспользоватьСоглашенияСКлиентами
+            effect: "соглашение становится обязательным"
+        rejects:
+          - when: "partner пуст"
+            message: "Не заполнен клиент"
+          - when: "options.ИспользоватьСоглашенияСКлиентами && agreement пуст"
+            message: "Не заполнено соглашение"
+          - when: "warehouse пуст и у клиента нет склада по умолчанию"
+            message: "Не заполнен склад"
+        writes:
+          - "Документ.ЗаказКлиента – записан, не проведён"
+        events:
+          - "sales.order.draft_created"
+        limits:
+          rate: "60 в минуту на пользователя"

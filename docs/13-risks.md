@@ -14,7 +14,7 @@
 
 ## Антипаттерны
 
-| ❌ Так не надо | ✅ Так |
+| <img src="../assets/icons/marker-negative.svg" width="24" height="24" align="absmiddle"> Так не надо | <img src="../assets/icons/check-filled.svg" width="24" height="24" align="absmiddle"> Так |
 |---|---|
 | Агенту дают логин к базе «на чтение» | операции шлюза с классом данных |
 | Прямые запросы к СУБД мимо системы | только через логику и права системы |

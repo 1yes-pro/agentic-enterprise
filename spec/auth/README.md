@@ -5,20 +5,10 @@
 
 ## Цепочка
 
-```mermaid
-sequenceDiagram
-  participant A as Агент или приложение
-  participant IdP as Каталог пользователей (IdP)
-  participant G as Шлюз
-  participant S as Система ядра
-  A->>IdP: вход сотрудника (OAuth 2.1)
-  IdP-->>A: токен, aud = шлюз
-  A->>G: вызов операции + токен
-  G->>G: проверка aud, срока, учётки агента; политика
-  G->>IdP: обмен токена (RFC 8693), aud = система
-  IdP-->>G: новый токен: sub = сотрудник, act = агент
-  G->>S: вызов под сотрудником
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../assets/seq-auth-dark.svg">
+  <img alt="Агент входит через каталог пользователей, вызывает шлюз с токеном; шлюз проверяет и обменивает токен; вызывает систему ядра под сотрудником" src="../../assets/seq-auth-light.svg">
+</picture>
 
 ## Правила
 

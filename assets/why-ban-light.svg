@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="170" viewBox="0 0 1200 170" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<rect width="1200" height="170" rx="20" fill="#ffffff"/>
+<defs><marker id="alight" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#262d30"/></marker><marker id="blight" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ff6a3c"/></marker><marker id="glight" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#79c621"/></marker></defs>
+<rect x="30" y="40" width="330" height="90" rx="14" fill="#f2f6f7" stroke="#cfdbe1" stroke-width="1.5"/>
+<text x="195.0" y="91" text-anchor="middle" font-size="16" font-weight="700" fill="#262d30">Запрет агентов</text>
+<line x1="368" y1="85" x2="427" y2="85" stroke="#262d30" stroke-width="2.5" marker-end="url(#alight)"/>
+<rect x="435" y="40" width="330" height="90" rx="14" fill="#f2f6f7" stroke="#cfdbe1" stroke-width="1.5"/>
+<text x="600.0" y="80" text-anchor="middle" font-size="16" font-weight="700" fill="#262d30">Сотрудники всё равно пользуются</text>
+<text x="600.0" y="102" text-anchor="middle" font-size="13" fill="#4d5a62">с личных устройств и аккаунтов</text>
+<line x1="773" y1="85" x2="832" y2="85" stroke="#262d30" stroke-width="2.5" marker-end="url(#alight)"/>
+<rect x="840" y="40" width="330" height="90" rx="14" fill="#fff0eb" stroke="#ff6a3c" stroke-width="1.5"/>
+<text x="1005.0" y="80" text-anchor="middle" font-size="16" font-weight="700" fill="#262d30">Теневая автоматизация</text>
+<text x="1005.0" y="102" text-anchor="middle" font-size="13" fill="#4d5a62">без контроля ИТ</text>
+</svg>

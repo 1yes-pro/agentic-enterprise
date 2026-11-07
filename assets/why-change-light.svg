@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="430" viewBox="0 0 1200 430" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<rect width="1200" height="430" rx="20" fill="#ffffff"/>
+<defs><marker id="alight" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#262d30"/></marker><marker id="blight" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ff6a3c"/></marker><marker id="glight" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#79c621"/></marker></defs>
+<rect x="24" y="24" width="564" height="382" rx="18" fill="#f2f6f7" stroke="#cfdbe1"/>
+<circle cx="54" cy="56" r="7" fill="#ff6a3c"/><text x="70" y="62" font-size="20" font-weight="700" fill="#262d30">Как сейчас</text>
+<rect x="612" y="24" width="564" height="382" rx="18" fill="#f2f6f7" stroke="#cfdbe1"/>
+<circle cx="642" cy="56" r="7" fill="#79c621"/><text x="658" y="62" font-size="20" font-weight="700" fill="#262d30">Как будет</text>
+<rect x="48" y="150" width="150" height="70" rx="14" fill="#ffffff" stroke="#cfdbe1" stroke-width="1.5"/>
+<text x="123.0" y="191" text-anchor="middle" font-size="16" font-weight="700" fill="#262d30">Сотрудник</text>
+<rect x="256" y="150" width="150" height="70" rx="14" fill="#ffffff" stroke="#cfdbe1" stroke-width="1.5"/>
+<text x="331.0" y="180" text-anchor="middle" font-size="16" font-weight="700" fill="#262d30">Очередь ИТ</text>
+<text x="331.0" y="202" text-anchor="middle" font-size="13" fill="#ff6a3c">недели и месяцы</text>
+<rect x="448" y="150" width="112" height="70" rx="14" fill="#262d30" stroke="#262d30" stroke-width="1.5"/>
+<text x="504.0" y="180" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">Учётная</text>
+<text x="504.0" y="202" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">система</text>
+<line x1="200" y1="185" x2="252" y2="185" stroke="#262d30" stroke-width="2.5" marker-end="url(#alight)"/>
+<text x="226.0" y="175" text-anchor="middle" font-size="13" fill="#4d5a62">заявка</text>
+<line x1="408" y1="185" x2="444" y2="185" stroke="#262d30" stroke-width="2.5" marker-end="url(#alight)"/>
+<path d="M123 222 V300 H504 V226" fill="none" stroke="#ff6a3c" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#blight)"/>
+<text x="313" y="292" text-anchor="middle" font-size="13" fill="#ff6a3c">выгрузки, скрипты, прямое чтение базы</text>
+<path d="M123 148 V104 H330" fill="none" stroke="#ff6a3c" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#blight)"/>
+<rect x="334" y="84" width="190" height="40" rx="20" fill="#fff0eb" stroke="#ff6a3c" stroke-width="1.5"/>
+<text x="429.0" y="110" text-anchor="middle" font-size="16" font-weight="400" fill="#262d30">Чужие чат-боты</text>
+<text x="300" y="352" text-anchor="middle" font-size="15" fill="#4d5a62">ИТ не видит, куда ушли данные</text>
+<text x="300" y="376" text-anchor="middle" font-size="15" fill="#4d5a62">или сотрудник работает по старинке</text>
+<rect x="636" y="150" width="150" height="70" rx="14" fill="#ffffff" stroke="#cfdbe1" stroke-width="1.5"/>
+<text x="711.0" y="180" text-anchor="middle" font-size="16" font-weight="700" fill="#262d30">Сотрудник</text>
+<text x="711.0" y="202" text-anchor="middle" font-size="16" font-weight="700" fill="#262d30">+ агент</text>
+<rect x="818" y="128" width="156" height="114" rx="14" fill="#ebffd4" stroke="#79c621" stroke-width="1.5"/>
+<text x="896.0" y="169" text-anchor="middle" font-size="16" font-weight="700" fill="#262d30">Шлюзы</text>
+<text x="896.0" y="191" text-anchor="middle" font-size="16" font-weight="700" fill="#262d30">ИТ</text>
+<text x="896.0" y="213" text-anchor="middle" font-size="13" fill="#4d5a62">права · лимиты · журнал</text>
+<rect x="1036" y="150" width="112" height="70" rx="14" fill="#262d30" stroke="#262d30" stroke-width="1.5"/>
+<text x="1092.0" y="180" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">Учётная</text>
+<text x="1092.0" y="202" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">система</text>
+<line x1="788" y1="185" x2="814" y2="185" stroke="#79c621" stroke-width="2.5" marker-end="url(#glight)"/>
+<line x1="976" y1="185" x2="1032" y2="185" stroke="#79c621" stroke-width="2.5" marker-end="url(#glight)"/>
+<path d="M896 126 V104 H1030" fill="none" stroke="#79c621" stroke-width="2.5" marker-end="url(#glight)"/>
+<rect x="1034" y="84" width="114" height="40" rx="20" fill="#ebffd4" stroke="#79c621" stroke-width="1.5"/>
+<text x="1091.0" y="110" text-anchor="middle" font-size="16" font-weight="400" fill="#262d30">Модели</text>
+<text x="894" y="300" text-anchor="middle" font-size="15" fill="#4d5a62">инструмент сегодня, а не через месяц</text>
+<text x="894" y="324" text-anchor="middle" font-size="15" fill="#4d5a62">ИТ видит всё и задаёт границы</text>
+<text x="894" y="348" text-anchor="middle" font-size="15" fill="#4d5a62">рутину забирает агент</text>
+</svg>

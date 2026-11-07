@@ -80,7 +80,7 @@ flowchart LR
 | <img src="assets/icons/link.svg" width="24" height="24" align="absmiddle"> **Шлюзы к системам** | операции, права, частоту и нагрузку, что можно записывать |
 | <img src="assets/icons/magic.svg" width="24" height="24" align="absmiddle"> **Шлюз к моделям** | какие модели доступны, каким моделям какие данные можно, фильтр чувствительных данных, лимиты и бюджеты |
 | <img src="assets/icons/chat-bubble.svg" width="24" height="24" align="absmiddle"> **Агенты** | кому какой агент доступен и где он работает |
-| <img src="assets/icons/tasks.svg" width="24" height="24" align="absmiddle"> **Приложения** | каталог проверенных приложений, у каждого есть владелец |
+| <img src="assets/icons/tasks.svg" width="24" height="24" align="absmiddle"> **Приложения** | приложения сотрудников работают в облаке компании; проверенные попадают в каталог, у каждого есть владелец |
 | <img src="assets/icons/requirements.svg" width="24" height="24" align="absmiddle"> **Инструкции и навыки** | правила компании; набор навыков зависит от роли |
 
 ## Принципы

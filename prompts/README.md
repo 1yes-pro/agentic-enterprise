@@ -53,7 +53,7 @@
 | **Ландшафт** | | | |
 | [landscape/doc-status](landscape/doc-status/README.md) | отчёт о свежести | [universal](landscape/doc-status/universal.md) | 1, 9 |
 | [landscape/interview](landscape/interview/README.md) | закрыть пробелы интервью | [universal](landscape/interview/universal.md) | 1 |
-| [landscape/repo-docs](landscape/repo-docs/README.md) | первое описание репозитория | [universal](landscape/repo-docs/universal.md) | 1 |
+| [landscape/repo-docs](landscape/repo-docs/README.md) | первое описание репозитория | [universal](landscape/repo-docs/universal.md), [1c-config](landscape/repo-docs/1c-config.md), [microservices](landscape/repo-docs/microservices.md) | 1 |
 | [landscape/repo-refresh](landscape/repo-refresh/README.md) | обновить описание по изменениям кода | [universal](landscape/repo-refresh/universal.md) | 1, 9 |
 | [landscape/system](landscape/system/README.md) | собрать уровень системы | [universal](landscape/system/universal.md) | 1 |
 | [landscape/verify-integrations](landscape/verify-integrations/README.md) | сверить поток между двумя системами | [universal](landscape/verify-integrations/universal.md) | 1 |
@@ -68,7 +68,7 @@
 | [review/contract](review/contract/README.md) | ревью контракта | [universal](review/contract/universal.md) | 4, 6 |
 | [review/policy](review/policy/README.md) | ревью политик | [universal](review/policy/universal.md) | 2, 9 |
 
-**Ждём варианты** под свои системы и специфику, например: описание выгрузки конфигурации 1С (`landscape/repo-docs/1c-config`), микросервисов (`…/microservices`), адаптер для систем не на 1С (`build/adapter-operation/rest-service`), процесс по интервью без доступа к системе (`processes/describe/from-interviews`).
+**Ждём варианты** под свои системы и специфику, например: адаптер для систем не на 1С (`build/adapter-operation/rest-service`), процесс по интервью без доступа к системе (`processes/describe/from-interviews`).
 
 ## Цепочки
 

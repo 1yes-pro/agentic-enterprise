@@ -15,7 +15,7 @@ build/skill: universal
 # landscape
 landscape/doc-status: universal
 landscape/interview: universal
-landscape/repo-docs: universal
+landscape/repo-docs: universal          # варианты: universal, 1c-config, microservices
 landscape/repo-refresh: universal
 landscape/system: universal
 landscape/verify-integrations: universal

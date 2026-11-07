@@ -1,209 +1,170 @@
-# Карточка процесса L3 вымышленной компании «Ромашка» (оптовая торговля со склада).
-# Схема – spec/processes/process-card.schema.json. Система erp – из примера ландшафта
-# (examples/landscape/catalog/erp.yaml); пути и строки, которых там нет, – для иллюстрации.
-# В рабочем репозитории: processes/order-to-cash/sales-from-warehouse/order-to-shipment/card.yaml.
-id: order-to-shipment
-code: "1.2.1"
-level: L3
-name: Заказ клиента → отгрузка
-parent: sales-from-warehouse
-summary: >-
+# Карточка процесса (L3) вымышленной компании «Ромашка» (оптовая торговля со склада).
+# Формат – spec/processes/README.md, раздел 3; схема – spec/processes/process-card.schema.json.
+# Объекты 1С ЗаказКлиента, ТоварыНаСкладах, Партнеры, Номенклатура, Склады – из примера ландшафта
+# (examples/landscape/systems/erp/); остальные объекты и опция – для иллюстрации.
+# Карточка SAL-L3-002 «Оплата от клиента» в пример не входит.
+# В рабочем репозитории: processes/SAL-L1-001/SAL-L2-001/SAL-L3-001/card.yaml.
+
+# ─── Блок 1. Идентификация ───────────────────────────────────────────────────
+id: "SAL-L3-001"
+name: "Заказ клиента → отгрузка"
+version: "1.1"
+created_at: "2026-10-28"
+updated_at: "2026-11-02"
+deprecated: false
+
+tags:
+  level: L3
+  domains: [Продажи, Склад]
+  process_type: Операционный
+  trigger: "Внешнее событие"
+  artifacts: [Документ 1С, Запись в регистре]
+  actors: [Менеджер по продажам, Руководитель отдела продаж, Кладовщик]
+  regulatory: [Внутренний регламент]
+
+# ─── Блок 2. Содержание ──────────────────────────────────────────────────────
+summary: >
   Менеджер принимает заявку оптового клиента и оформляет заказ, склад собирает товар
   и оформляет реализацию. Процесс заканчивается, когда товар отгружен и списан со склада.
 
-placement:
-  decision: under_existing
-  tested_parents: [sales-from-warehouse, shop-sales]
-  matched: T1
-  rationale: >-
-    те же роли и склад, тот же жизненный цикл заказа, что у родителя «Продажи с отгрузкой со склада»;
-    заказы интернет-магазина – другой канал (A1), они в «Продажах интернет-магазина»
+description: >
+  Оптовый клиент присылает заявку почтой или по телефону. Менеджер по продажам создаёт
+  заказ клиента в ERP: клиент, склад, товары. Заказ ни на чём не основан – с него
+  начинается цепочка документов.
 
-trigger:
-  kind: external_event
-  text: Оптовый клиент присылает заявку – почтой или по телефону
-  objects: [Документ.ЗаказКлиента]
-  evidence: [E1, E9]
-  support: direct
-  confidence: high
+  Перед подтверждением менеджер проверяет кредитный лимит клиента по таблице, которую
+  финансовый контролёр присылает почтой по понедельникам: контроль лимита в ERP есть,
+  но выключен. Заказ со скидкой больше 15 % уходит на согласование руководителю отдела
+  продаж – без согласования ERP его не пропускает. Согласованный заказ менеджер
+  подтверждает к выполнению.
 
-result:
-  text: Товар отгружен, реализация проведена – товар списан со склада, долг клиента учтён
-  objects: [Документ.РеализацияТоваровУслуг]
-  evidence: [E6]
-  support: direct
-  confidence: high
+  Кладовщик утром собирает заказы, подтверждённые к выполнению, оформляет расходный
+  ордер на товары, а затем реализацию. Проведённая реализация списывает товар со склада
+  и учитывает долг клиента; дальше идёт оплата от клиента.
 
-owner:
-  position: Руководитель отдела продаж
-  unit: Отдел продаж
+diagram:
+  format: mermaid
+  source: |
+    flowchart TD
+      A["Менеджер по продажам: Создаёт заказ клиента"] --> B[("ЗаказКлиента")]
+      B --> C["Менеджер по продажам: Проверяет лимит клиента по таблице"]
+      C --> D{"Скидка больше 15 %?"}
+      D -- Да --> E["Руководитель отдела продаж: Согласует заказ"]
+      D -- Нет --> F["Менеджер по продажам: Подтверждает заказ к выполнению"]
+      E --> F
+      F --> G["Кладовщик: Собирает заказ"]
+      G --> H[("РасходныйОрдерНаТовары")]
+      H --> I["Кладовщик: Оформляет реализацию"]
+      I --> J[("РеализацияТоваровУслуг")]
+      J -.-> K[("ТоварыНаСкладах")]
 
+alternatives:
+  - "Скидка в заказе больше 15 % – заказ согласует руководитель отдела продаж, затем менеджер подтверждает его к выполнению."
+  - "Товара на складе меньше, чем в заказе, – менеджер звонит клиенту и меняет заказ: замена или частичная отгрузка."
+  - "Если в ERP включить контроль кредитного лимита, заказ сверх лимита нельзя подтвердить к выполнению."
+
+open_questions:
+  - "Кто решает, отгружать ли клиенту сверх лимита, если клиент обещал оплату? (финансовый контролёр)"
+  - "Сколько времени склад тратит на звонки о срочных заказах? (кладовщик)"
+
+# ─── Блок 3. Метаданные 1С ──────────────────────────────────────────────────
+metadata_1c:
+  objects:
+    documents:
+      - name: "ЗаказКлиента"
+        note: "Начало процесса: заказ оптового клиента; скидка больше 15 % – только после согласования"
+      - name: "РасходныйОрдерНаТовары"
+        note: "Сборка заказа на складе, вводится на основании заказа"
+      - name: "РеализацияТоваровУслуг"
+        note: "Результат: списывает товар со склада и учитывает долг клиента"
+    accumulation_registers:
+      - name: "ТоварыНаСкладах"
+        note: "Остатки товара; реализация их уменьшает"
+    catalogs:
+      - name: "Партнеры"
+        note: "Клиент заказа"
+      - name: "Номенклатура"
+        note: "Товары заказа"
+      - name: "Склады"
+        note: "Склад отгрузки"
+  functional_options:
+    - name: "ИспользоватьКонтрольКредитногоЛимита"
+      note: "Включена – заказ сверх лимита не подтверждается к выполнению; у «Ромашки» выключена"
+
+# ─── Блок 4. Связи ──────────────────────────────────────────────────────────
+relations:
+  parent: "SAL-L2-001"
+  children: []
+  precedes:
+    - id: "SAL-L3-002"
+      name: "Оплата от клиента"
+      comment: "Долг клиента после реализации закрывает оплата"
+  follows: []
+  triggers: []
+  knowledge_base_refs:
+    - id: "landscape/systems/erp/extensions.md"
+      name: "Доработки ERP"
+      comment: "E1 – ограничение скидки 15 % без согласования"
+
+# ─── Блок 5. Роли ───────────────────────────────────────────────────────────
 roles:
-  - role: role-sales-manager
-    responsibility: оформляет и подтверждает заказ, проверяет лимит клиента
-    evidence: [E1, E3, E12]
-    support: direct
-    confidence: high
-  - role: role-head-of-sales
-    responsibility: согласует заказы со скидкой больше 15 %
-    evidence: [E4]
-    support: direct
-    confidence: high
-  - role: role-storekeeper
-    responsibility: собирает заказ и оформляет реализацию
-    evidence: [E5, E6, E10]
-    support: direct
-    confidence: high
+  - id: role-sales-manager
+    name: Менеджер по продажам
+    responsibility: "Оформляет заказ, проверяет лимит клиента, подтверждает заказ к выполнению"
+    documents: [ЗаказКлиента]
+  - id: role-head-of-sales
+    name: Руководитель отдела продаж
+    responsibility: "Согласует заказы со скидкой больше 15 %"
+    documents: [ЗаказКлиента]
+  - id: role-storekeeper
+    name: Кладовщик
+    responsibility: "Собирает заказ и оформляет реализацию"
+    documents: [РасходныйОрдерНаТовары, РеализацияТоваровУслуг]
 
+# ─── Блок 6. Шаги L4 (расширение методологии) ───────────────────────────────
 steps:
   - id: S1
     name: Создать заказ клиента
     role: role-sales-manager
     system: erp
-    action: create_draft
     object: Документ.ЗаказКлиента
     operation: { id: createSalesOrderDraft, status: linked }
-    evidence: [E1, E2]
-    support: direct
-    confidence: high
   - id: S2
     name: Проверить кредитный лимит клиента
     role: role-sales-manager
     system: none
-    action: check
-    outside: { how: "таблица лимитов в Excel, которую финансовый контролёр присылает почтой по понедельникам", gap: G-1 }
-    instructions:
-      - { title: Как проверить кредитный лимит, path: instructions/credit-limit-check.md, status: draft }
-    evidence: [E7, E9]
-    support: direct
-    confidence: high
+    outside: "таблица лимитов в Excel от финансового контролёра, почтой по понедельникам"
+    gap: G-1
+    instruction: { title: Как проверить кредитный лимит, path: instructions/credit-limit-check.md, status: draft }
   - id: S3
+    name: Согласовать заказ со скидкой больше 15 %
+    role: role-head-of-sales
+    system: erp
+    object: Документ.ЗаказКлиента
+    operation: { status: candidate, note: "согласование заказа – строка в operations-candidates.md" }
+  - id: S4
     name: Подтвердить заказ к выполнению
     role: role-sales-manager
     system: erp
-    action: change
     object: Документ.ЗаказКлиента
-    operation: { status: candidate, note: смена статуса заказа – строка в operations-candidates.md }
-    evidence: [E3]
-    support: direct
-    confidence: high
-  - id: S4
+    operation: { status: candidate, note: "смена статуса заказа – строка в operations-candidates.md" }
+  - id: S5
     name: Собрать заказ на складе
     role: role-storekeeper
     system: erp
-    action: create
     object: Документ.РасходныйОрдерНаТовары
-    operation: { status: not_needed, note: кладовщик работает в интерфейсе ERP и на терминале сбора }
-    evidence: [E5, E10]
-    support: direct
-    confidence: high
-  - id: S5
+    operation: { status: not_needed, note: "кладовщик работает в интерфейсе ERP и на терминале сбора" }
+  - id: S6
     name: Оформить реализацию
     role: role-storekeeper
     system: erp
-    action: post
     object: Документ.РеализацияТоваровУслуг
     operation: { status: not_needed, note: "проведение делает человек в ERP; агентам не открываем" }
-    evidence: [E6, E10]
-    support: direct
-    confidence: high
 
-variants:
-  - id: V1
-    condition: скидка в заказе больше 15 %
-    after: S1
-    steps:
-      - id: S6
-        name: Согласовать заказ со скидкой
-        role: role-head-of-sales
-        system: erp
-        action: approve
-        object: Документ.ЗаказКлиента
-        operation: { status: candidate }
-        evidence: [E3, E4]
-        support: direct
-        confidence: high
-    rejoins: S3
-    evidence: [E4, E8]
-    support: direct
-    confidence: high
-
-exceptions:
-  - id: X1
-    at: S4
-    when: товара на складе меньше, чем в заказе
-    handling: менеджер звонит клиенту и меняет заказ – замена или частичная отгрузка
-    outcome: rejoins
-    evidence: [E11]
-    support: direct
-    confidence: medium
-
-objects:
-  - { system: erp, ref: Документ.ЗаказКлиента, title: Заказ клиента, role: start }
-  - { system: erp, ref: Документ.РасходныйОрдерНаТовары, title: Расходный ордер на товары, role: intermediate }
-  - { system: erp, ref: Документ.РеализацияТоваровУслуг, title: Реализация товаров и услуг, role: result }
-
-options:
-  - system: erp
-    name: ИспользоватьКонтрольКредитногоЛимита
-    effect: заказ клиента с превышением лимита нельзя подтвердить к выполнению
-    evidence: [E7]
-    support: direct
-    confidence: high
-
-data_class: commercial
-
-systems:
-  - system: erp
-    version: "Ромашка: Торговля 3.4.2.15"
-    repos: [{ id: erp-config, commit: a60c5f1 }]
-
-evidence:
-  - { id: E1, kind: system, system: erp, repo: erp-config, ref: Документ.ЗаказКлиента, path: Documents/ЗаказКлиента.xml, line: 40, commit: a60c5f1, fact: у заказа нет ввода на основании других документов – начало цепочки }
-  - { id: E2, kind: system, system: erp, repo: erp-config, ref: Документ.ЗаказКлиента, path: Documents/ЗаказКлиента/Ext/ObjectModule.bsl, line: 455, commit: a60c5f1, fact: проверка заполнения требует клиента и склад }
-  - { id: E3, kind: system, system: erp, repo: erp-config, ref: Перечисление.СтатусыЗаказовКлиентов, path: Enums/СтатусыЗаказовКлиентов.xml, line: 20, commit: a60c5f1, fact: "статусы заказа: На согласовании, К выполнению, Закрыт" }
-  - { id: E4, kind: system, system: erp, repo: erp-config, ref: Документ.ЗаказКлиента, path: Documents/ЗаказКлиента/Ext/ObjectModule.bsl, line: 512, commit: a60c5f1, fact: "скидка больше 15 % без согласования не проходит проверку заполнения; это доработка E1 ландшафта, уровень D" }
-  - { id: E5, kind: system, system: erp, repo: erp-config, ref: Документ.РасходныйОрдерНаТовары, path: Documents/РасходныйОрдерНаТовары.xml, line: 35, commit: a60c5f1, fact: расходный ордер вводится на основании заказа клиента }
-  - { id: E6, kind: system, system: erp, repo: erp-config, ref: Документ.РеализацияТоваровУслуг, path: Documents/РеализацияТоваровУслуг/Ext/ObjectModule.bsl, line: 210, commit: a60c5f1, fact: проведение реализации списывает товар со склада и увеличивает долг клиента }
-  - { id: E7, kind: system, system: erp, repo: erp-config, ref: ФункциональнаяОпция.ИспользоватьКонтрольКредитногоЛимита, path: Documents/ЗаказКлиента/Ext/ObjectModule.bsl, line: 610, commit: a60c5f1, fact: при включённой опции заказ сверх лимита не переходит в «К выполнению» }
-  - { id: E8, kind: log, system: erp, query: история статусов заказов клиентов (без заказов сайта), period: 2026-08-01..2026-10-31, fact: "4 120 заказов, 18 % прошли через «На согласовании»" }
-  - { id: E9, kind: interview, who: Руководитель отдела продаж, date: 2026-11-02, minutes: review/2026-11-02-minutes.md, fact: "контроль лимита в ERP выключен: лимиты ведёт финансовый контролёр в Excel и присылает по понедельникам; заявки приходят почтой и по телефону" }
-  - { id: E10, kind: interview, who: Кладовщик, date: 2026-11-02, minutes: review/2026-11-02-minutes.md, fact: "собираем по списку заказов к выполнению утром, реализацию оформляем сами; о срочных заказах менеджер звонит на склад, 5–7 раз в день" }
-  - { id: E11, kind: interview, who: Менеджер по продажам, date: 2026-11-02, minutes: review/2026-11-02-minutes.md, fact: "если товара не хватает, звоню клиенту и меняю заказ" }
-  - { id: E12, kind: system, system: erp, repo: erp-config, ref: Роль.МенеджерПоПродажам, path: Roles/МенеджерПоПродажам/Ext/Rights.xml, line: 1, commit: a60c5f1, fact: "роль даёт чтение и запись заказов клиентов своих подразделений" }
-
-open_questions:
-  - { question: "Кто решает, отгружать ли клиенту сверх лимита, если клиент обещал оплату?", blocking: false, ask: Финансовый контролёр, about: S2 }
-
-related:
-  precedes:
-    - { id: payment-from-customer, evidence: [E6], support: inferred, confidence: low }
-
-dedup:
-  checked_at: 2026-10-28
-  similar: [{ id: shop-order-to-delivery, score: 0.6 }]
-  decision: different_despite_similarity
-  rationale: те же документы, но другой канал – заказ сайта создаётся интеграцией без менеджера и без согласования скидки
-
-mining:
-  source: история статусов заказов клиентов (ERP)
-  period: 2026-08-01..2026-10-31
-  cases: 4120
-  variants:
-    - { path: [S1, S3, S4, S5], share: 0.78 }
-    - { path: [S1, S6, S3, S4, S5], share: 0.18 }
-  median_duration: 1,6 дня от заказа до реализации
-
-gaps: [G-1, G-2]
-
+# ─── Блок 7. Ревью (расширение методологии) ─────────────────────────────────
 review:
   status: confirmed
+  owner: Руководитель отдела продаж
   confirmed_by: Руководитель отдела продаж
-  confirmed_at: 2026-11-02
+  confirmed_at: "2026-11-02"
   minutes: review/2026-11-02-minutes.md
-  history:
-    - { at: 2026-10-28, to: draft, by: агент описания }
-    - { at: 2026-10-29, from: draft, to: in_review, by: агент описания, note: пакет review/2026-10-29-pack.md }
-    - { at: 2026-11-02, from: in_review, to: confirmed, by: Руководитель отдела продаж, note: "правки по S2, S5 и X1 внесены" }
-
-revision: 3

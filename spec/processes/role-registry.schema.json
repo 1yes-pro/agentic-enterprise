@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "role-registry.schema.json",
   "title": "Реестр ролей (processes/roles.yaml)",
-  "description": "Канонические роли компании. Правила – spec/processes/README.md, раздел 5. Уникальность алиасов и покрытие «роль × процесс» проверяет скрипт, схемой не выражаются.",
+  "description": "Канонические роли компании и процессы, где они участвуют. processes[] повторяет roles[] карточек (RoleRef вики) со стороны роли. Правила – spec/processes/README.md, раздел 5. Совпадение с карточками и уникальность алиасов проверяет скрипт.",
   "type": "object",
   "required": ["roles"],
   "properties": {
@@ -10,30 +10,38 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["id", "name", "description", "responsibilities"],
+        "required": ["id", "name", "description", "processes"],
         "properties": {
-          "id": { "type": "string", "pattern": "^role-[a-z0-9]+(-[a-z0-9]+)*$" },
-          "name": { "type": "string", "description": "Общая профессия без уточнения участка" },
-          "description": { "type": "string" },
-          "aliases": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+          "id": {"type": "string", "pattern": "^role-[a-z0-9]+(-[a-z0-9]+)*$"},
+          "name": {"type": "string", "description": "Каноническое имя – общая профессия"},
+          "description": {"type": "string", "minLength": 3},
+          "aliases": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
           "system_roles": {
             "type": "array",
             "items": {
               "type": "object",
               "required": ["system", "role"],
               "properties": {
-                "system": { "type": "string" },
-                "role": { "type": "string" }
+                "system": {"type": "string", "description": "id системы из каталога ландшафта"},
+                "role": {"type": "string", "description": "Роль или группа в системе"}
               },
               "additionalProperties": false
             }
           },
-          "policy_groups": { "type": "array", "items": { "type": "string" } },
-          "responsibilities": {
-            "type": "object",
-            "description": "id процесса → что роль делает в нём",
-            "propertyNames": { "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
-            "additionalProperties": { "type": "string", "minLength": 5 }
+          "policy_groups": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+          "processes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "name", "responsibility"],
+              "properties": {
+                "id": {"type": "string", "description": "id карточки процесса"},
+                "name": {"type": "string"},
+                "responsibility": {"type": "string", "minLength": 3},
+                "documents": {"type": "array", "items": {"type": "string"}}
+              },
+              "additionalProperties": false
+            }
           }
         },
         "additionalProperties": false

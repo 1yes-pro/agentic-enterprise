@@ -1,6 +1,7 @@
-# Фрагмент реестра ролей «Ромашки» – роли процесса order-to-shipment.
-# Схема – spec/processes/role-registry.schema.json. Роли 1С – из examples/landscape/systems/erp/access.md;
-# у руководителя и кладовщика роли 1С там не описаны – Нужно интервью у группы 1С.
+# Фрагмент реестра ролей «Ромашки» – роли процесса SAL-L3-001 «Заказ клиента → отгрузка».
+# Схема – spec/processes/role-registry.schema.json. processes[] совпадает с roles[] карточки процесса.
+# Роли 1С – из examples/landscape/systems/erp/access.md; у руководителя и кладовщика роли 1С там
+# не описаны – Нужно интервью у группы 1С.
 roles:
   - id: role-sales-manager
     name: Менеджер по продажам
@@ -9,19 +10,28 @@ roles:
     system_roles:
       - { system: erp, role: МенеджерПоПродажам }
     policy_groups: [sales]
-    responsibilities:
-      order-to-shipment: оформляет и подтверждает заказ, проверяет лимит клиента
+    processes:
+      - id: SAL-L3-001
+        name: Заказ клиента → отгрузка
+        responsibility: Оформляет заказ, проверяет лимит клиента, подтверждает заказ к выполнению
+        documents: [ЗаказКлиента]
   - id: role-head-of-sales
     name: Руководитель отдела продаж
     description: отвечает за продажи отдела, согласует нестандартные условия
     aliases: [РОП, Начальник отдела продаж]
     policy_groups: [sales, sales-heads]
-    responsibilities:
-      order-to-shipment: согласует заказы со скидкой больше 15 %
+    processes:
+      - id: SAL-L3-001
+        name: Заказ клиента → отгрузка
+        responsibility: Согласует заказы со скидкой больше 15 %
+        documents: [ЗаказКлиента]
   - id: role-storekeeper
     name: Кладовщик
     description: принимает, хранит и отгружает товар на складе
     aliases: [Старший кладовщик, Сборщик]
     policy_groups: [warehouse]
-    responsibilities:
-      order-to-shipment: собирает заказ и оформляет реализацию
+    processes:
+      - id: SAL-L3-001
+        name: Заказ клиента → отгрузка
+        responsibility: Собирает заказ и оформляет реализацию
+        documents: [РасходныйОрдерНаТовары, РеализацияТоваровУслуг]

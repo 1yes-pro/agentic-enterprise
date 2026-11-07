@@ -1,364 +1,248 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "process-card.schema.json",
-  "title": "Карточка бизнес-процесса (card.yaml)",
-  "description": "Описание процесса L1–L3. Поля и правила – spec/processes/README.md, раздел 3.",
+  "title": "Карточка направления или процесса (card.yaml)",
+  "description": "Формат вики бизнес-процессов: направление (tags.level = L2) и процесс (tags.level = L3). Блоки steps и review – расширение методологии. Поля и правила – spec/processes/README.md, разделы 3–6. Взаимность precedes/follows и наличие объектов шагов в metadata_* проверяет скрипт.",
   "type": "object",
-  "required": ["id", "level", "name", "summary", "review", "revision"],
+  "required": ["id", "name", "tags", "summary", "description"],
   "properties": {
-    "id": {"$ref": "#/$defs/slug"},
-    "code": {"type": "string", "description": "Нумерация компании, может меняться"},
-    "level": {"enum": ["L1", "L2", "L3"]},
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Z0-9]+-L[0-5]-[0-9]{3,}$",
+      "description": "Постоянный код <ДОМЕН>-L<уровень>-<NNN>; в API вики – code"
+    },
     "name": {"type": "string", "minLength": 3},
-    "parent": {"$ref": "#/$defs/slug"},
-    "l0": {"type": "string", "description": "Звено цепочки ценности (для L1)"},
+    "version": {"type": "string", "default": "1.0"},
+    "created_at": {"$ref": "#/$defs/date"},
+    "updated_at": {"$ref": "#/$defs/date"},
+    "deprecated": {"type": "boolean", "default": false},
+    "source_process_id": {"type": ["string", "null"], "description": "Цепочка объектов карты домена, из которой выделен процесс"},
+    "tags": {"$ref": "#/$defs/tags"},
     "summary": {"type": "string", "minLength": 10},
-    "placement": {
+    "description": {"type": "string", "minLength": 10},
+    "diagram": {
       "type": "object",
-      "required": ["decision", "tested_parents", "matched", "rationale"],
+      "required": ["format", "source"],
       "properties": {
-        "decision": {"enum": ["under_existing", "new_parent"]},
-        "tested_parents": {"type": "array", "items": {"$ref": "#/$defs/slug"}},
-        "matched": {"enum": ["T1", "T2", "T3", "A1", "A2", "A3", "none"]},
-        "rationale": {"type": "string"}
+        "format": {"enum": ["bpmn", "mermaid"]},
+        "source": {"type": "string", "minLength": 10}
       },
       "additionalProperties": false
     },
-    "trigger": {
-      "allOf": [{"$ref": "#/$defs/claim"}],
-      "required": ["kind", "text"],
-      "properties": {
-        "kind": {"enum": ["external_event", "internal_event", "schedule", "manual"]},
-        "text": {"type": "string"},
-        "objects": {"type": "array", "items": {"type": "string"}}
-      }
-    },
-    "result": {
-      "allOf": [{"$ref": "#/$defs/claim"}],
-      "required": ["text"],
-      "properties": {"text": {"type": "string"}, "objects": {"type": "array", "items": {"type": "string"}}}
-    },
-    "owner": {
+    "alternatives": {"type": "array", "items": {"type": "string"}},
+    "open_questions": {"type": "array", "items": {"type": "string"}},
+    "metadata_1c": {"$ref": "#/$defs/metadata1c"},
+    "relations": {
       "type": "object",
-      "required": ["position", "unit"],
-      "properties": {"position": {"type": "string"}, "unit": {"type": "string"}, "person": {"type": "string"}},
+      "properties": {
+        "parent": {"type": ["string", "null"]},
+        "children": {"type": "array", "items": {"$ref": "#/$defs/ref"}},
+        "precedes": {"type": "array", "items": {"$ref": "#/$defs/ref"}},
+        "follows": {"type": "array", "items": {"$ref": "#/$defs/ref"}},
+        "triggers": {"type": "array", "items": {"$ref": "#/$defs/ref"}},
+        "knowledge_base_refs": {"type": "array", "items": {"$ref": "#/$defs/ref"}}
+      },
       "additionalProperties": false
     },
-    "roles": {
-      "type": "array",
-      "items": {
-        "allOf": [{"$ref": "#/$defs/claim"}],
-        "required": ["role", "responsibility"],
-        "properties": {"role": {"$ref": "#/$defs/roleId"}, "responsibility": {"type": "string", "minLength": 5}}
-      }
-    },
-    "steps": {"type": "array", "items": {"$ref": "#/$defs/step"}},
-    "variants": {
-      "type": "array",
-      "items": {
-        "allOf": [{"$ref": "#/$defs/claim"}],
-        "required": ["id", "condition"],
-        "properties": {
-          "id": {"type": "string", "pattern": "^V[0-9]+$"},
-          "condition": {"type": "string"},
-          "after": {"$ref": "#/$defs/stepId"},
-          "replaces": {"type": "array", "items": {"$ref": "#/$defs/stepId"}},
-          "steps": {"type": "array", "items": {"$ref": "#/$defs/step"}},
-          "rejoins": {"$ref": "#/$defs/stepId"},
-          "option": {"type": "string", "description": "Настройка системы, включающая вариант"}
-        }
-      }
-    },
-    "exceptions": {
-      "type": "array",
-      "items": {
-        "allOf": [{"$ref": "#/$defs/claim"}],
-        "required": ["id", "when", "handling", "outcome"],
-        "properties": {
-          "id": {"type": "string", "pattern": "^X[0-9]+$"},
-          "at": {"$ref": "#/$defs/stepId"},
-          "when": {"type": "string"},
-          "handling": {"type": "string"},
-          "outcome": {"enum": ["terminal", "rejoins", "compensates"]}
-        }
-      }
-    },
-    "objects": {
+    "roles": {"type": "array", "items": {"$ref": "#/$defs/roleRef"}},
+    "cross_process_links": {
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["system", "ref", "title", "role"],
+        "required": ["target_id"],
         "properties": {
-          "system": {"type": "string"},
-          "ref": {"type": "string", "description": "Техническое имя объекта в системе"},
-          "title": {"type": "string", "description": "Как объект назван в интерфейсе"},
-          "role": {"enum": ["start", "intermediate", "result", "supporting"]}
+          "target_id": {"type": "string"},
+          "target_name": {"type": "string"},
+          "shared_documents": {"type": "array", "items": {"type": "string"}},
+          "link_strength": {"type": "string", "description": "Число общих документов строкой"}
         },
         "additionalProperties": false
       }
     },
-    "options": {
+    "steps": {
+      "description": "Расширение методологии: шаги L4 и связь с операциями шлюза",
       "type": "array",
-      "items": {
-        "allOf": [{"$ref": "#/$defs/claim"}],
-        "required": ["system", "name", "effect"],
-        "properties": {"system": {"type": "string"}, "name": {"type": "string"}, "effect": {"type": "string"}}
-      }
+      "items": {"$ref": "#/$defs/step"}
     },
-    "data_class": {"$ref": "#/$defs/dataClass"},
-    "systems": {
-      "type": "array",
-      "minItems": 1,
-      "items": {
-        "type": "object",
-        "required": ["system", "version"],
-        "properties": {
-          "system": {"type": "string", "description": "id системы из каталога ландшафта"},
-          "version": {"type": "string", "description": "Версия системы; для 1С – версия конфигурации"},
-          "repos": {
-            "type": "array",
-            "description": "Репозитории системы и коммиты, по которым проверено описание",
-            "items": {
-              "type": "object",
-              "required": ["id", "commit"],
-              "properties": {"id": {"type": "string"}, "commit": {"type": "string"}},
-              "additionalProperties": false
-            }
-          }
-        },
-        "additionalProperties": false
-      }
-    },
-    "evidence": {"type": "array", "items": {"$ref": "#/$defs/evidence"}},
-    "open_questions": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "required": ["question", "blocking"],
-        "properties": {
-          "question": {"type": "string"},
-          "blocking": {"type": "boolean"},
-          "ask": {"type": "string", "description": "Кого спросить: роль или должность"},
-          "about": {"type": "string", "description": "id шага, варианта или поля"}
-        },
-        "additionalProperties": false
-      }
-    },
-    "related": {
-      "type": "object",
-      "properties": {
-        "follows": {"type": "array", "items": {"$ref": "#/$defs/link"}},
-        "precedes": {"type": "array", "items": {"$ref": "#/$defs/link"}}
-      },
-      "additionalProperties": false
-    },
-    "dedup": {
-      "type": "object",
-      "required": ["checked_at", "similar", "decision"],
-      "properties": {
-        "checked_at": {"type": "string", "format": "date"},
-        "similar": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "required": ["id", "score"],
-            "properties": {"id": {"$ref": "#/$defs/slug"}, "score": {"type": "number", "minimum": 0, "maximum": 1}}
-          }
-        },
-        "decision": {"enum": ["new", "extends_existing", "different_despite_similarity"]},
-        "rationale": {"type": "string"}
-      }
-    },
-    "mining": {
-      "type": "object",
-      "required": ["source", "period", "cases"],
-      "properties": {
-        "source": {"type": "string"},
-        "period": {"type": "string"},
-        "cases": {"type": "integer", "minimum": 0},
-        "variants": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "required": ["path", "share"],
-            "properties": {
-              "path": {"type": "array", "items": {"type": "string"}},
-              "share": {"type": "number", "minimum": 0, "maximum": 1}
-            }
-          }
-        },
-        "median_duration": {"type": "string"}
-      }
-    },
-    "gaps": {"type": "array", "items": {"type": "string", "pattern": "^G-[0-9]+$"}},
-    "review": {
-      "type": "object",
-      "required": ["status"],
-      "properties": {
-        "status": {"enum": ["draft", "in_review", "confirmed", "outdated", "retired"]},
-        "confirmed_by": {"type": "string"},
-        "confirmed_at": {"type": "string", "format": "date"},
-        "minutes": {"type": "string", "description": "Путь к протоколу встречи"},
-        "outdated_reason": {"type": "string"},
-        "history": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "required": ["at", "to", "by"],
-            "properties": {
-              "at": {"type": "string", "format": "date"},
-              "from": {"type": "string"},
-              "to": {"type": "string"},
-              "by": {"type": "string"},
-              "note": {"type": "string"}
-            }
-          }
-        }
-      },
-      "additionalProperties": false
-    },
-    "revision": {"type": "integer", "minimum": 1}
+    "review": {"$ref": "#/$defs/review"}
+  },
+  "patternProperties": {
+    "^metadata_(?!1c$)[a-z0-9_]+$": {"$ref": "#/$defs/metadataOther"}
   },
   "additionalProperties": false,
   "allOf": [
     {
-      "if": {"properties": {"level": {"const": "L1"}}},
-      "then": {"required": ["l0"]},
-      "else": {"required": ["parent"]}
+      "if": {"properties": {"tags": {"properties": {"level": {"const": "L2"}}}}},
+      "then": {"$ref": "#/$defs/directionRules"}
     },
     {
-      "if": {"properties": {"level": {"const": "L3"}}},
-      "then": {
-        "required": [
-          "placement",
-          "trigger",
-          "result",
-          "roles",
-          "steps",
-          "objects",
-          "data_class",
-          "systems",
-          "evidence",
-          "dedup"
-        ],
-        "properties": {"steps": {"minItems": 1}, "roles": {"minItems": 1}}
-      }
-    },
-    {
-      "if": {
-        "properties": {"review": {"properties": {"status": {"const": "confirmed"}}}}
-      },
-      "then": {
-        "required": ["owner"],
-        "properties": {
-          "review": {"required": ["confirmed_by", "confirmed_at", "minutes"]},
-          "open_questions": {"items": {"properties": {"blocking": {"const": false}}}}
-        }
-      }
+      "if": {"properties": {"tags": {"properties": {"level": {"const": "L3"}}}}},
+      "then": {"$ref": "#/$defs/processRules"}
     }
   ],
   "$defs": {
-    "slug": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"},
-    "roleId": {"type": "string", "pattern": "^role-[a-z0-9]+(-[a-z0-9]+)*$"},
-    "stepId": {"type": "string", "pattern": "^S[0-9]+$"},
-    "evidenceId": {"type": "string", "pattern": "^E[0-9]+$"},
-    "dataClass": {
-      "enum": ["public", "commercial", "personal", "salary"],
-      "description": "Набор классов – решение компании; здесь – из главы 10"
-    },
-    "claim": {
+    "date": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}"},
+    "ref": {
       "type": "object",
-      "required": ["evidence", "support", "confidence"],
+      "required": ["id"],
       "properties": {
-        "evidence": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/evidenceId"}},
-        "support": {"enum": ["direct", "inferred"]},
-        "confidence": {"enum": ["high", "medium", "low"]}
+        "id": {"type": "string"},
+        "name": {"type": "string"},
+        "comment": {"type": "string"}
       },
-      "if": {"properties": {"support": {"const": "inferred"}}},
-      "then": {"properties": {"confidence": {"const": "low"}}}
-    },
-    "evidence": {
-      "type": "object",
-      "required": ["id", "kind", "fact"],
-      "properties": {
-        "id": {"$ref": "#/$defs/evidenceId"},
-        "kind": {"enum": ["system", "log", "interview", "document"]},
-        "fact": {"type": "string", "description": "Факт одной строкой"},
-        "system": {"type": "string"},
-        "repo": {"type": "string", "description": "Репозиторий системы из каталога ландшафта"},
-        "ref": {"type": "string", "description": "Объект системы"},
-        "path": {"type": "string", "description": "Файл в репозитории системы или раздел описания"},
-        "line": {"type": "integer", "minimum": 1},
-        "commit": {"type": "string"},
-        "query": {"type": "string", "description": "Запрос или выборка (для log)"},
-        "period": {"type": "string"},
-        "who": {"type": "string", "description": "Должность (для interview)"},
-        "date": {"type": "string", "format": "date"},
-        "minutes": {"type": "string", "description": "Путь к протоколу"},
-        "title": {"type": "string", "description": "Название документа (для document)"}
-      },
-      "allOf": [
-        {"if": {"properties": {"kind": {"const": "system"}}}, "then": {"required": ["system", "ref"]}},
-        {"if": {"properties": {"kind": {"const": "log"}}}, "then": {"required": ["query", "period"]}},
-        {"if": {"properties": {"kind": {"const": "interview"}}}, "then": {"required": ["who", "date"]}},
-        {"if": {"properties": {"kind": {"const": "document"}}}, "then": {"required": ["title"]}}
-      ],
       "additionalProperties": false
     },
-    "link": {"allOf": [{"$ref": "#/$defs/claim"}], "required": ["id"], "properties": {"id": {"$ref": "#/$defs/slug"}}},
-    "step": {
-      "allOf": [{"$ref": "#/$defs/claim"}],
-      "required": ["id", "name", "role", "system", "action"],
+    "item": {
+      "type": "object",
+      "required": ["name"],
       "properties": {
-        "id": {"$ref": "#/$defs/stepId"},
         "name": {"type": "string"},
-        "role": {"$ref": "#/$defs/roleId"},
-        "system": {"type": "string", "description": "id системы из каталога ландшафта или none"},
-        "action": {
-          "enum": ["read", "create_draft", "create", "change", "post", "approve", "send", "check", "manual"]
+        "note": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "items": {"type": "array", "items": {"$ref": "#/$defs/item"}},
+    "tags": {
+      "type": "object",
+      "required": ["level", "domains", "process_type"],
+      "properties": {
+        "level": {"enum": ["L2", "L3"], "description": "По шкале компании: направление – L2, процесс – L3"},
+        "domains": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+        "process_type": {"enum": ["Операционный", "Управленческий", "Поддерживающий"]},
+        "trigger": {"enum": ["Внешнее событие", "Внутреннее событие", "Временной триггер", "Ручной запуск"]},
+        "artifacts": {
+          "type": "array",
+          "items": {"enum": ["Документ 1С", "Документ системы", "Запись в регистре", "Управленческое решение", "Отчёт / Аналитика", "Задание / Уведомление"]}
         },
-        "object": {"type": "string"},
+        "actors": {"type": "array", "items": {"type": "string"}},
+        "regulatory": {
+          "type": "array",
+          "items": {"enum": ["Рег. учёт", "Управленческий учёт", "МСФО", "Отраслевой регламент", "Внутренний регламент"]}
+        }
+      },
+      "additionalProperties": false
+    },
+    "metadata1c": {
+      "type": "object",
+      "required": ["objects"],
+      "properties": {
+        "objects": {
+          "type": "object",
+          "properties": {
+            "documents": {"$ref": "#/$defs/items"},
+            "accumulation_registers": {"$ref": "#/$defs/items"},
+            "catalogs": {"$ref": "#/$defs/items"}
+          },
+          "additionalProperties": false
+        },
+        "functional_options": {"$ref": "#/$defs/items"}
+      },
+      "additionalProperties": false
+    },
+    "metadataOther": {
+      "description": "Объекты другой системы (id из каталога ландшафта) или второй базы 1С",
+      "type": "object",
+      "required": ["objects"],
+      "properties": {
+        "objects": {"type": "object", "additionalProperties": {"$ref": "#/$defs/items"}},
+        "settings": {"$ref": "#/$defs/items"},
+        "functional_options": {"$ref": "#/$defs/items"}
+      },
+      "additionalProperties": false
+    },
+    "roleRef": {
+      "type": "object",
+      "required": ["id", "name", "responsibility"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^role-[a-z0-9]+(-[a-z0-9]+)*$"},
+        "name": {"type": "string"},
+        "responsibility": {"type": "string", "minLength": 3},
+        "documents": {"type": "array", "items": {"type": "string"}}
+      },
+      "additionalProperties": false
+    },
+    "step": {
+      "type": "object",
+      "required": ["id", "name", "role", "system"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^S[0-9]+$"},
+        "name": {"type": "string"},
+        "role": {"type": "string", "pattern": "^role-"},
+        "system": {"type": "string", "description": "id системы из каталога ландшафта или none"},
+        "object": {"type": "string", "description": "Тип.Имя объекта системы"},
         "operation": {
           "type": "object",
           "required": ["status"],
           "properties": {
-            "id": {"type": "string", "description": "operationId из контракта"},
+            "id": {"type": "string", "description": "operationId из контракта шлюза"},
             "status": {"enum": ["linked", "candidate", "not_needed"]},
             "note": {"type": "string"}
           },
+          "additionalProperties": false,
           "if": {"properties": {"status": {"const": "linked"}}},
           "then": {"required": ["id"]}
         },
-        "outside": {
+        "instruction": {
           "type": "object",
-          "required": ["how"],
+          "required": ["title", "status"],
           "properties": {
-            "how": {"type": "string"},
-            "gap": {"type": "string", "pattern": "^G-[0-9]+$"},
-            "physical": {"type": "boolean", "description": "Физическая работа – разрыв не нужен"}
+            "title": {"type": "string"},
+            "path": {"type": "string"},
+            "status": {"enum": ["exists", "draft", "needed"]}
           },
-          "anyOf": [
-            {"required": ["gap"]},
-            {"properties": {"physical": {"const": true}}, "required": ["physical"]}
-          ]
+          "additionalProperties": false
         },
-        "instructions": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "required": ["title", "status"],
-            "properties": {
-              "title": {"type": "string"},
-              "path": {"type": "string"},
-              "status": {"enum": ["exists", "draft", "needed"]}
-            }
-          }
-        },
-        "data_class": {"$ref": "#/$defs/dataClass"}
+        "outside": {"type": "string", "description": "Как делают вне систем"},
+        "gap": {"type": "string", "pattern": "^G-[0-9]+$"}
       },
+      "additionalProperties": false,
       "if": {"properties": {"system": {"const": "none"}}},
-      "then": {"required": ["outside"]},
-      "else": {"required": ["object"]}
+      "then": {"required": ["outside"], "properties": {"operation": false, "object": false}},
+      "else": {"required": ["object", "operation"]}
+    },
+    "review": {
+      "description": "Расширение методологии: статус ревью с бизнесом",
+      "type": "object",
+      "required": ["status"],
+      "properties": {
+        "status": {"enum": ["draft", "in_review", "confirmed", "outdated"]},
+        "owner": {"type": "string"},
+        "confirmed_by": {"type": "string"},
+        "confirmed_at": {"$ref": "#/$defs/date"},
+        "minutes": {"type": "string"},
+        "reason": {"type": "string"}
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {"properties": {"status": {"const": "confirmed"}}},
+          "then": {"required": ["owner", "confirmed_by", "confirmed_at", "minutes"]}
+        },
+        {
+          "if": {"properties": {"status": {"const": "outdated"}}},
+          "then": {"required": ["reason"]}
+        }
+      ]
+    },
+    "directionRules": {
+      "required": ["relations"],
+      "properties": {
+        "relations": {"required": ["children"], "properties": {"children": {"minItems": 1}}},
+        "diagram": false,
+        "metadata_1c": false,
+        "steps": false
+      },
+      "patternProperties": {"^metadata_": false}
+    },
+    "processRules": {
+      "required": ["roles", "review"],
+      "properties": {
+        "tags": {"required": ["trigger"]},
+        "roles": {"minItems": 1},
+        "relations": {"properties": {"children": {"maxItems": 0}}},
+        "cross_process_links": false
+      },
+      "not": {"propertyNames": {"not": {"pattern": "^metadata_"}}}
     }
   }
 }

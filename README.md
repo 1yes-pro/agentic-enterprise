@@ -36,7 +36,7 @@
 |---|---|
 | <img src="assets/icons/profile.svg" width="24" height="24" align="absmiddle"> **Сотрудник** | инструмент сегодня, а не через месяц |
 | <img src="assets/icons/lock.svg" width="24" height="24" align="absmiddle"> **ИТ** | контроль вместо запретов и теневых выгрузок |
-| <img src="assets/icons/process.svg" width="24" height="24" align="absmiddle"> **Руководитель** | данные под защитой, обновления без боли |
+| <img src="assets/icons/process.svg" width="24" height="24" align="absmiddle"> **Руководитель** | быстро, гибко и недорого: новая потребность бизнеса закрывается за дни, а не кварталы |
 
 ## Откуда это
 

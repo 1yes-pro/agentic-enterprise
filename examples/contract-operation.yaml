@@ -4,6 +4,8 @@ openapi: 3.1.0
 info:
   title: Продажи
   version: 1.0.0
+  x-system: erp                       # id системы в каталоге ландшафта
+  x-owner: "ИТ: команда продаж"         # ответственный за контракт
 paths:
   /sales/orders/draft:
     post:
@@ -42,9 +44,10 @@ paths:
           description: Система отвергла запрос (см. x-behavior.rejects)
       x-behavior:
         dataClass: commercial              # для шлюза к моделям и каналов
+        action: createDraft                # действие в политике: read | createDraft | command | send
         idempotencyKey: header:Idempotency-Key
         rights:
-          role: ДобавлениеИзменениеЗаказовКлиентов
+          role: МенеджерПоПродажам
           rowLevel: "клиенты своего подразделения"
         options:                           # настройки, меняющие поведение
           - name: ИспользоватьСоглашенияСКлиентами

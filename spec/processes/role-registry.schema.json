@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "role-registry.schema.json",
+  "title": "Реестр ролей (processes/roles.yaml)",
+  "description": "Канонические роли компании. Правила – spec/processes/README.md, раздел 5. Уникальность алиасов и покрытие «роль × процесс» проверяет скрипт, схемой не выражаются.",
+  "type": "object",
+  "required": ["roles"],
+  "properties": {
+    "roles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "description", "responsibilities"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^role-[a-z0-9]+(-[a-z0-9]+)*$" },
+          "name": { "type": "string", "description": "Общая профессия без уточнения участка" },
+          "description": { "type": "string" },
+          "aliases": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+          "system_roles": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["system", "role"],
+              "properties": {
+                "system": { "type": "string" },
+                "role": { "type": "string" }
+              },
+              "additionalProperties": false
+            }
+          },
+          "policy_groups": { "type": "array", "items": { "type": "string" } },
+          "responsibilities": {
+            "type": "object",
+            "description": "id процесса → что роль делает в нём",
+            "propertyNames": { "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+            "additionalProperties": { "type": "string", "minLength": 5 }
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,57 @@
+// Схема политик шлюзов (Cedar). Спецификация – README.md рядом.
+// Строковые перечисления (dataClass, location, status, kind) Cedar-схема не проверяет –
+// допустимые значения перечислены в комментариях и проверяются шлюзом до вызова политик.
+
+// Группа: отдел, роль, группа шлюза. Группы вкладываются.
+entity Group in [Group];
+
+// Сотрудник. Имя – как в каталоге пользователей компании.
+entity User in [Group] {
+  department?: String,
+};
+
+// Агент или приложение: у каждого учётка и ответственный (spec/agents).
+entity Agent in [Group] {
+  kind: String,      // "agent" | "app"
+  location: String,  // где работает: "device" | "contour" | "cloud"
+  sponsor: User,     // ответственный сотрудник
+  status: String,    // "draft" | "active" | "suspended" | "retired"
+};
+
+// Домен: группа операций (продажи, кадры). Домены вкладываются.
+entity Domain in [Domain];
+
+// Операция шлюза. Атрибуты – из контракта (spec/contract, x-behavior).
+entity Operation in [Domain] {
+  dataClass: String, // объявленный класс: "public" | "commercial" | "personal" | "salary"
+  status: String,    // "released" | "deprecated" | "decommissioned"
+  system: String,    // система ландшафта
+};
+
+type RequestContext = {
+  // Класс данных этого запроса: ответа (read) или передаваемого (createDraft, command, send).
+  // Самый строгий из источников; не ниже объявленного в операции.
+  dataClass: String,
+  // Модель, которая увидит данные. "none" – данные видит только человек, модели нет.
+  model: {
+    location: String, // "contour" | "cloud" | "device" | "none"
+    name?: String,
+  },
+  // Канал доставки. Для read, createDraft, command – external = false.
+  channel: {
+    external: Bool,
+    name?: String,
+  },
+  // В сессии агента был недоверенный контент: письмо извне, веб-страница, чужой документ.
+  untrusted: Bool,
+  // Агент или приложение, через которое идёт запрос. Незарегистрированные шлюз отвергает до политик.
+  agent: Agent,
+  // О ком данные (кадры, персональные данные).
+  subject?: User,
+};
+
+action read, createDraft, command, send appliesTo {
+  principal: [User, Agent],
+  resource: [Operation],
+  context: RequestContext,
+};

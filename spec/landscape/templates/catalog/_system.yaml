@@ -1,0 +1,43 @@
+# Карточка системы. Поля – spec/landscape/README.md, раздел 4.
+id: <system>                     # имя папки systems/<system>/
+name: <название>
+domain: <домен бизнеса>
+kind: core                       # core | around | platform
+owner: <роль или группа>
+owner_person: <ФИО, необязательно>
+lifecycle: production            # experimental | production | deprecated | retired
+summary: >
+  <1–2 фразы: что делает система для бизнеса>
+
+repos:
+  - id: <repo>
+    url: <адрес git>
+    branch: main                 # ветка, с которой катится прод
+    type: service                # service | library | frontend | config-1c | extension-1c | infra | other
+    docs: systems/<system>/repos/<repo>/
+
+provides:                        # контракты, которыми пользуются другие
+  - id: <contract>
+    kind: http                   # http | event | file | db | exchange-1c | odata
+    ref: systems/<system>/repos/<repo>/extension-points.md#<раздел>
+
+consumes:                        # чужие контракты
+  - system: <system>
+    contract: <contract>
+
+depends_on:                      # платформы и ресурсы
+  - <база, брокер, идентификация>
+
+data_classes: [commercial]       # public | commercial | personal | salary – глава 10
+
+# только для 1С (раздел 8)
+platform_1c:
+  config: <имя конфигурации>
+  version: <версия>
+  vendor_base: { vendor: <вендор>, config: <типовая>, release: <релиз> }
+  vendor_latest: <последний выпущенный релиз, дата проверки>
+  compatibility_mode: <режим совместимости>
+  support: на поддержке          # на поддержке | изменения разрешены | снята с поддержки
+  extensions:
+    - repo: <repo>
+      purpose: Дополнение        # Исправление | Адаптация | Дополнение

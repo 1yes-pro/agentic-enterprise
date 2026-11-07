@@ -1,0 +1,27 @@
+# Фрагмент реестра ролей «Ромашки» – роли процесса order-to-shipment.
+# Схема – spec/processes/role-registry.schema.json. Роли 1С – из examples/landscape/systems/erp/access.md;
+# у руководителя и кладовщика роли 1С там не описаны – Нужно интервью у группы 1С.
+roles:
+  - id: role-sales-manager
+    name: Менеджер по продажам
+    description: ведёт оптовых клиентов, оформляет заказы
+    aliases: [Менеджер, Менеджер отдела продаж, Менеджер по работе с клиентами]
+    system_roles:
+      - { system: erp, role: МенеджерПоПродажам }
+    policy_groups: [sales]
+    responsibilities:
+      order-to-shipment: оформляет и подтверждает заказ, проверяет лимит клиента
+  - id: role-head-of-sales
+    name: Руководитель отдела продаж
+    description: отвечает за продажи отдела, согласует нестандартные условия
+    aliases: [РОП, Начальник отдела продаж]
+    policy_groups: [sales, sales-heads]
+    responsibilities:
+      order-to-shipment: согласует заказы со скидкой больше 15 %
+  - id: role-storekeeper
+    name: Кладовщик
+    description: принимает, хранит и отгружает товар на складе
+    aliases: [Старший кладовщик, Сборщик]
+    policy_groups: [warehouse]
+    responsibilities:
+      order-to-shipment: собирает заказ и оформляет реализацию

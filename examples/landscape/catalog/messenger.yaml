@@ -1,0 +1,23 @@
+# Пример карточки системы-канала. Компания «Ромашка» и её системы вымышлены.
+id: messenger
+name: Бот в мессенджерах
+domain: каналы
+kind: around
+owner: ИТ, группа интеграций
+lifecycle: production
+summary: >
+  Корпоративный бот в Telegram и MAX: отправляет сотрудникам уведомления и сводки.
+  Внешний канал – что можно отправлять, решают политики по классу данных.
+
+repos:
+  - id: messenger-bot
+    url: git@git.romashka.example:it/messenger-bot.git
+    branch: main
+    type: service
+    docs: Нужно интервью – описание репозитория ещё не построено
+
+provides:
+  - operation: messengerSend
+    action: send
+    external: true
+consumes: []

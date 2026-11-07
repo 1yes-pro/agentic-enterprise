@@ -41,7 +41,7 @@ flowchart LR
 forbid (principal, action, resource)
 when {
   ["personal", "salary"].contains(context.dataClass) &&
-  context.model.location != "contour"
+  !["contour", "none"].contains(context.model.location)
 };
 ```
 

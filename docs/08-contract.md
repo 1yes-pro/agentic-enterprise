@@ -23,13 +23,17 @@
 ```yaml
 x-behavior:
   dataClass: commercial
+  action: createDraft
+  idempotencyKey: header:Idempotency-Key
+  rights:
+    role: МенеджерПоПродажам
   rejects:
     - when: "partner пуст"
       message: "Не заполнен клиент"
-    - when: "option.UseAgreements && agreement пуст"
+    - when: "options.ИспользоватьСоглашенияСКлиентами && agreement пуст"
       message: "Не заполнено соглашение"
-  writes: ["Документ.ЗаказКлиента (без проведения)"]
-  options: ["ИспользоватьСоглашенияСКлиентами"]
+  writes:
+    - "Документ.ЗаказКлиента – записан, не проведён"
 ```
 
 ## Жизнь операции

@@ -1,0 +1,47 @@
+# Пример карточки системы. Компания «Ромашка» и её системы вымышлены.
+id: shop
+name: Интернет-магазин
+domain: продажи
+kind: around
+owner: группа веб-разработки
+owner_person: руководитель веб-разработки
+lifecycle: production
+summary: >
+  Сайт и мобильное приложение для розничных покупателей: каталог с ценами и остатками,
+  корзина, заказ, уведомления о статусе.
+
+repos:
+  - id: catalog-svc
+    url: git@git.romashka.example:shop/catalog-svc.git
+    branch: main
+    type: service
+    docs: systems/shop/repos/catalog-svc/
+  - id: orders-svc
+    url: git@git.romashka.example:shop/orders-svc.git
+    branch: main
+    type: service
+    docs: systems/shop/repos/orders-svc/
+  - id: notify-svc
+    url: git@git.romashka.example:shop/notify-svc.git
+    branch: main
+    type: service
+    docs: systems/shop/repos/notify-svc/
+
+provides:
+  - id: stock-api
+    kind: http
+    ref: systems/shop/repos/catalog-svc/extension-points.md#входящие-контракты
+  - id: order-status-api
+    kind: http
+    ref: systems/shop/repos/orders-svc/extension-points.md#входящие-контракты
+
+consumes:
+  - system: erp
+    contract: shop-orders-api
+
+depends_on:
+  - PostgreSQL (своя база у catalog-svc и orders-svc)
+  - Kafka
+  - SMS-шлюз провайдера
+
+data_classes: [public, commercial, personal]

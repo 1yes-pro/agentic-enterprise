@@ -1,0 +1,51 @@
+# Пример карточки системы на 1С. Компания, вендор и конфигурации вымышлены.
+id: erp
+name: Учёт торговли и склада
+domain: продажи, склад, финансы
+kind: core
+owner: группа 1С
+owner_person: руководитель группы 1С
+lifecycle: production
+summary: >
+  Учётная система: заказы клиентов, остатки и движение товаров, цены, взаиморасчёты.
+  Источник правды по остаткам и ценам для всех каналов продаж.
+
+repos:
+  - id: erp-config
+    url: git@git.romashka.example:1c/erp-config.git
+    branch: main
+    type: config-1c
+    docs: systems/erp/repos/erp-config/
+  - id: erp-ext-shop
+    url: git@git.romashka.example:1c/erp-ext-shop.git
+    branch: main
+    type: extension-1c
+    docs: systems/erp/repos/erp-ext-shop/
+
+provides:
+  - id: shop-orders-api
+    kind: http
+    ref: systems/erp/repos/erp-ext-shop/extension-points.md#входящие-контракты
+
+consumes:
+  - system: shop
+    contract: stock-api
+  - system: shop
+    contract: order-status-api
+
+depends_on:
+  - платформа 1С:Предприятие 8.3, клиент-серверный вариант
+  - СУБД PostgreSQL
+
+data_classes: [public, commercial, personal]
+
+platform_1c:
+  config: "Ромашка: Торговля"
+  version: 3.4.2.15
+  vendor_base: { vendor: Вендор, config: Торговля и склад, release: 3.4.2.15 }
+  vendor_latest: 3.4.3.8 (проверено 2026-11-06)
+  compatibility_mode: "8.3.24"
+  support: изменения разрешены
+  extensions:
+    - repo: erp-ext-shop
+      purpose: Дополнение

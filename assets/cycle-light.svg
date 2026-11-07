@@ -29,5 +29,5 @@
 <text x="940" y="98" font-size="15" fill="#4d5a62">свежесть, пересмотр</text>
 <text x="940" y="120" font-size="15" fill="#4d5a62">доступа, метрики</text>
 <path d="M1044 148 V180 Q1044 196 1028 196 H172 Q156 196 156 180 V154" fill="none" stroke="#79c621" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#llight)"/>
-<text x="600" y="226" text-anchor="middle" font-size="16" font-weight="600" fill="#262d30">улучшение: следующий домен, новые агенты, долг ядра ниже</text>
+<text x="600" y="226" text-anchor="middle" font-size="16" font-weight="600" fill="#262d30">улучшение: следующий домен, новые агенты, меньше технического долга</text>
 </svg>

@@ -6,7 +6,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/cycle-dark.svg">
-  <img alt="Цикл: обследование → план трансформации → трансформация → эксплуатация, и улучшение – следующий домен" src="assets/cycle-light.svg">
+  <img alt="Цикл: обследование → план трансформации → трансформация → эксплуатация, и улучшение – следующий домен, новые агенты, меньше технического долга" src="assets/cycle-light.svg">
 </picture>
 
 Методология включает в себя лучшее из [композитной архитектуры](https://www.gartner.ca/en/articles/gartner-keynote-the-future-of-business-is-composable) (Gartner), [SAP Clean Core](https://d.dam.sap.com/x/jMcMrFt/CleanCoreWhitepaper-Extensibility_2026_.pdf) и двадцати лет опыта внедрений EPAM и Accenture, но ключевое отличие – агентный подход к автоматизации родился из внедрений [1Yes](https://1yes.pro) в крупные российские компании.

@@ -150,5 +150,5 @@ node tests/matrix.cjs tests/<домен>.tests.json <политики-до.cedar
 - [ ] Политики всех доменов пилота проходят `tests/run.cjs` без ошибок; у каждой есть случаи из таблицы выше.
 - [ ] Шлюз пишет в журнал каждое решение: запрос, решение, id сработавших политик, режим.
 - [ ] Новые политики начинаются в `log-only`; переход в `enforce` – по критерию из таблицы режимов.
-- [ ] Автор и ревью политик – по промптам [policy-author](../../prompts/architecture/policy-author.md) и
-  [review/policy](../../prompts/review/policy.md).
+- [ ] Автор и ревью политик – по промптам [policy-author](../../prompts/architecture/policy-author/README.md) и
+  [review/policy](../../prompts/review/policy/README.md).

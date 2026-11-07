@@ -51,4 +51,4 @@ flowchart LR
 ## Как сделать
 
 - Вход под пользователем – [spec/auth](../spec/auth/README.md).
-- Агенты: [операция адаптера 1С по контракту](../prompts/build/adapter-1c-operation.md).
+- Агенты: [операция адаптера 1С по контракту](../prompts/build/adapter-operation/README.md).

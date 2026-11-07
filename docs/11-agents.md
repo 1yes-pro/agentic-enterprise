@@ -71,4 +71,4 @@ flowchart LR
 ## Как сделать
 
 - Карточка агента, учётная запись, инструкции и навыки – [spec/agents](../spec/agents/README.md).
-- Агенты: [навык для роли](../prompts/build/skill.md) · [приложение сотрудника](../prompts/build/employee-app.md).
+- Агенты: [навык для роли](../prompts/build/skill/README.md) · [приложение сотрудника](../prompts/build/employee-app/README.md).

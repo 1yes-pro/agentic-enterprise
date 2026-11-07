@@ -1,6 +1,6 @@
 # Ромашка · erp – аудит уровней доработок 2026-11-07
 
-> Образец отчёта [levels-audit](../../prompts/architecture/levels-audit.md) по [spec/levels](../../spec/levels/README.md). Компания, конфигурация, объекты и коммиты вымышлены.
+> Образец отчёта [levels-audit](../../prompts/architecture/levels-audit/README.md) по [spec/levels](../../spec/levels/README.md). Компания, конфигурация, объекты и коммиты вымышлены.
 
 ## Метка
 
@@ -106,7 +106,7 @@
 - **E6 и E12 – «C без условия»:** нет тестов поведения.
 - **I3 – прямой доступ к базе** – кандидат в операции шлюза для BI.
 
-План вывода – отдельно, [remediation-plan](../../prompts/architecture/remediation-plan.md).
+План вывода – отдельно, [remediation-plan](../../prompts/architecture/remediation-plan/README.md).
 
 ## Нужно интервью
 

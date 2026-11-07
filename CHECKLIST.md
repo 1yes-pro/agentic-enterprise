@@ -19,7 +19,7 @@
 
 ## 1. Ландшафт «как есть»
 
-[Глава 4 · Ландшафт](docs/04-landscape.md) · агенты: [описать репозиторий](prompts/landscape/repo-docs.md), [собрать систему](prompts/landscape/system.md), [сверить интеграцию](prompts/landscape/verify-integrations.md), [интервью](prompts/landscape/interview.md), [свежесть](prompts/landscape/doc-status.md)
+[Глава 4 · Ландшафт](docs/04-landscape.md) · агенты: [описать репозиторий](prompts/landscape/repo-docs/README.md), [собрать систему](prompts/landscape/system/README.md), [сверить интеграцию](prompts/landscape/verify-integrations/README.md), [интервью](prompts/landscape/interview/README.md), [свежесть](prompts/landscape/doc-status/README.md)
 
 - [ ] **Каталог систем:** у каждой – владелец, назначение, из каких репозиториев состоит, статус.
 - [ ] Каждый репозиторий **доступен агенту** на чтение; конфигурация 1С и каждое расширение выгружены в git.
@@ -32,7 +32,7 @@
 
 ## 1б. Бизнес-процессы
 
-[Глава 5 · Бизнес-процессы](docs/05-processes.md) · агенты: [карта](prompts/processes/map.md), [описать процесс](prompts/processes/describe.md), [пакет ревью](prompts/processes/review-pack.md), [разрыв](prompts/processes/gap.md), [связать с операциями](prompts/processes/link-operations.md)
+[Глава 5 · Бизнес-процессы](docs/05-processes.md) · агенты: [карта](prompts/processes/map/README.md), [описать процесс](prompts/processes/describe/README.md), [пакет ревью](prompts/processes/review-pack/README.md), [разрыв](prompts/processes/gap/README.md), [связать с операциями](prompts/processes/link-operations/README.md)
 
 - [ ] **Уровни** L0–L5 зафиксированы для компании.
 - [ ] **Карта процессов** домена пилота до L3 построена из систем.
@@ -43,7 +43,7 @@
 
 ## 2. Данные и правила
 
-[Глава 10 · Данные и модели](docs/10-data-classes.md) · агенты: [политика словами → Cedar](prompts/architecture/policy-author.md), [ревью политики](prompts/review/policy.md)
+[Глава 10 · Данные и модели](docs/10-data-classes.md) · агенты: [политика словами → Cedar](prompts/architecture/policy-author/README.md), [ревью политики](prompts/review/policy/README.md)
 
 - [ ] **Классы данных** утверждены с безопасностью и юристами (персональные данные – по закону).
 - [ ] У операций и систем пилота проставлен **класс данных**.
@@ -63,7 +63,7 @@
 
 ## 4. Шлюз к системам – чтение
 
-[Глава 6 · Шлюз](docs/06-gateway.md) · [Глава 8 · Контракт](docs/08-contract.md) · [Глава 9 · Адаптер](docs/09-adapter.md) · агенты: [операция из запроса](prompts/architecture/operation-from-request.md), [операция адаптера 1С](prompts/build/adapter-1c-operation.md), [ревью контракта](prompts/review/contract.md)
+[Глава 6 · Шлюз](docs/06-gateway.md) · [Глава 8 · Контракт](docs/08-contract.md) · [Глава 9 · Адаптер](docs/09-adapter.md) · агенты: [операция из запроса](prompts/architecture/operation-from-request/README.md), [операция адаптера 1С](prompts/build/adapter-operation/README.md), [ревью контракта](prompts/review/contract/README.md)
 
 - [ ] **Первые операции** открыты по реальным запросам пилота и шагам L4 его процессов, не «на всякий случай».
 - [ ] У каждой операции **контракт с поведением**, класс данных, лимиты.
@@ -73,7 +73,7 @@
 
 ## 5. Агенты, инструкции, навыки
 
-[Глава 11 · Агенты](docs/11-agents.md) · агенты: [навык для роли](prompts/build/skill.md)
+[Глава 11 · Агенты](docs/11-agents.md) · агенты: [навык для роли](prompts/build/skill/README.md)
 
 - [ ] **Агенты по задачам** пилота опубликованы и доступны своим группам.
 - [ ] **Инструкции компании** – в git ИТ: как считать ключевые показатели, как работать с системами.
@@ -83,7 +83,7 @@
 
 ## 6. Каталог растёт
 
-Агенты: [операция из запроса](prompts/architecture/operation-from-request.md), [приложение сотрудника](prompts/build/employee-app.md)
+Агенты: [операция из запроса](prompts/architecture/operation-from-request/README.md), [приложение сотрудника](prompts/build/employee-app/README.md)
 
 - [ ] Процесс **«запрос → операция»** работает: агент упёрся в границу → заявка в ИТ → решение в оговорённый срок.
 - [ ] **Приложения сотрудников**, которыми пользуются другие, проверены и перенесены в каталог.
@@ -100,7 +100,7 @@
 
 ## 8. Ядро
 
-[Глава 12 · Уровни доработок A–D](docs/12-extension-levels.md) · агенты: [аудит](prompts/architecture/levels-audit.md), [план вывода](prompts/architecture/remediation-plan.md), [проверка перед обновлением](prompts/architecture/vendor-update-check.md)
+[Глава 12 · Уровни доработок A–D](docs/12-extension-levels.md) · агенты: [аудит](prompts/architecture/levels-audit/README.md), [план вывода](prompts/architecture/remediation-plan/README.md), [проверка перед обновлением](prompts/architecture/vendor-update-check/README.md)
 
 - [ ] **Новые доработки** проходят ревью ИТ: сначала «закрывает ли стандарт», потом уровень; новый долг не растёт.
 - [ ] **Аудит** существующих доработок: распределение A–D, балл долга, неиспользуемый код.
@@ -109,7 +109,7 @@
 
 ## 9. Эксплуатация
 
-[Глава 14 · Зрелость и метрики](docs/14-maturity.md) · агенты: [свежесть ландшафта](prompts/landscape/doc-status.md), [обновить описание репозитория](prompts/landscape/repo-refresh.md)
+[Глава 14 · Зрелость и метрики](docs/14-maturity.md) · агенты: [свежесть ландшафта](prompts/landscape/doc-status/README.md), [обновить описание репозитория](prompts/landscape/repo-refresh/README.md)
 
 - [ ] **Метрики** снимаются регулярно и сравниваются с целями.
 - [ ] **Пересмотр доступа** агентов и приложений – раз в квартал.

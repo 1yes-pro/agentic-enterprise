@@ -56,4 +56,4 @@ flowchart LR
 ## Как сделать
 
 - Контракт операции – [spec/contract](../spec/contract/README.md) · правила доступа – [spec/policy](../spec/policy/README.md) · вход под пользователем – [spec/auth](../spec/auth/README.md) · карточка бизнес-возможности – [spec/capability](../spec/capability/README.md).
-- Агенты: [операция из запроса](../prompts/architecture/operation-from-request.md) · [правило словами → Cedar](../prompts/architecture/policy-author.md).
+- Агенты: [операция из запроса](../prompts/architecture/operation-from-request/README.md) · [правило словами → Cedar](../prompts/architecture/policy-author/README.md).

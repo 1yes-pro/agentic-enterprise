@@ -34,4 +34,4 @@ flowchart LR
 ## Как сделать
 
 - Этапы – [чеклист](../CHECKLIST.md); уровни доработок и их цена – [глава 12](12-extension-levels.md).
-- Агенты: [план вывода доработок](../prompts/architecture/remediation-plan.md).
+- Агенты: [план вывода доработок](../prompts/architecture/remediation-plan/README.md).

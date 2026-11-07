@@ -60,4 +60,4 @@ flowchart LR
 ## Как сделать
 
 - Критерии уровней, шкала 1С, исключения, согласование – [spec/levels](../spec/levels/README.md) · [шкала 1С](../spec/levels/levels-1c.md).
-- Агенты: [аудит доработок](../prompts/architecture/levels-audit.md) · [план вывода](../prompts/architecture/remediation-plan.md) · [проверка перед обновлением вендора](../prompts/architecture/vendor-update-check.md).
+- Агенты: [аудит доработок](../prompts/architecture/levels-audit/README.md) · [план вывода](../prompts/architecture/remediation-plan/README.md) · [проверка перед обновлением вендора](../prompts/architecture/vendor-update-check/README.md).

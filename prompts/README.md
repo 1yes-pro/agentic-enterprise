@@ -10,12 +10,13 @@
    ветке; рядом – клоны систем, о которых идёт речь, только на чтение.
 2. **Спецификация рядом.** Папка `spec/` этого репозитория – в рабочей копии или доступна агенту по пути: промпты
    ссылаются на неё в «Шаге 0».
-3. **Запуск.** Дать агенту текст промпта целиком и параметры из раздела «Вход» (`<system>`, `<repo>`, текст
+3. **Выбор варианта.** У каждой задачи несколько вариантов промпта под разные системы и специфику. Какой использовать, записано в [`selected.yaml`](selected.yaml) вашего форка; записи нет – вариант по умолчанию из карточки задачи.
+4. **Запуск.** Дать агенту текст промпта целиком и параметры из раздела «Вход» (`<system>`, `<repo>`, текст
    запроса). В Claude Code промпт можно оформить пользовательской командой или навыком, в других агентах – передать
    как текст задачи.
-4. **Результат – merge request.** Агент пишет файлы в ветку и возвращает отчёт по форме раздела «Выход». Публикует
+5. **Результат – merge request.** Агент пишет файлы в ветку и возвращает отчёт по форме раздела «Выход». Публикует
    человек после проверок CI (схемы, тесты политик) и ревью.
-5. **Повтор.** Промпты поддержки (`repo-refresh`, `doc-status`, `vendor-update-check`, ревью) запускаются по
+6. **Повтор.** Промпты поддержки (`repo-refresh`, `doc-status`, `vendor-update-check`, ревью) запускаются по
    событию: изменение кода, новый релиз вендора, merge request.
 
 Общие правила всех промптов: нет факта в коде или документе – «Нужно интервью»,
@@ -33,45 +34,47 @@
 3. Показать человеку и отправить **только с его согласия**.
 
 
-## Все промпты
+## Каталог задач
 
-Этап – раздел [чеклиста](../CHECKLIST.md).
+У каждой задачи – папка: карточка задачи (`README.md`: вход, выход, как выбрать) и варианты промпта под разные системы и специфику. Вход и выход у всех вариантов одинаковые – по спецификации, поэтому вариант можно заменить, не трогая остальные промпты.
 
-| Промпт | Назначение | Вход → выход | Этап |
+| Задача | Назначение | Варианты | Этап |
 |---|---|---|---|
-| **Ландшафт** | | | |
-| [landscape/repo-docs](landscape/repo-docs.md) | первое описание репозитория | клон репозитория + соседи по системе → 7 файлов репозитория, расхождения с соседями | 1 |
-| [landscape/repo-refresh](landscape/repo-refresh.md) | обновить описание по изменениям кода | изменения с метки коммита → части из кода переписаны, ответы интервью сохранены | 1, 9 |
-| [landscape/system](landscape/system.md) | собрать уровень системы | описания репозиториев системы → файлы системы, внутренние связи, доработки | 1 |
-| [landscape/verify-integrations](landscape/verify-integrations.md) | сверить поток между двумя системами | две системы → строки карты интеграций, сверенные с обеих сторон; обходные пути | 1 |
-| [landscape/doc-status](landscape/doc-status.md) | отчёт о свежести | метки коммитов и HEAD всех репозиториев → `DOC-STATUS.md`, что обновить | 1, 9 |
-| [landscape/interview](landscape/interview.md) | закрыть пробелы интервью | пункты «Нужно интервью» → вопросы владельцу → ответы в файлах | 1 |
-| **Процессы** | | | |
-| [processes/map](processes/map.md) | карта процессов домена | системы домена → карта L1–L3, снимок и план | 1б |
-| [processes/describe](processes/describe.md) | описать процесс L3 | карта + система → карточка процесса с доказательствами, рассказ, BPMN | 1б |
-| [processes/review-pack](processes/review-pack.md) | встреча с бизнесом | карточка → пакет ревью; после встречи – ответы в карточке, статус | 1б |
-| [processes/interview](processes/interview.md) | как идёт на деле | черновик процесса → вопросы, запись интервью, правки карточки | 1б |
-| [processes/gap](processes/gap.md) | разрыв «система ↔ люди» | процессы и интервью → `gaps.md`, кандидаты на агентов, приложения, операции | 1б, 6 |
-| [processes/link-operations](processes/link-operations.md) | связать шаги с операциями и инструкциями | шаги L4, L5 → операции шлюза или кандидаты, черновики инструкций | 1б, 4 |
 | **Архитектура** | | | |
-| [architecture/operation-from-request](architecture/operation-from-request.md) | запрос → операция | запрос сотрудника или кандидат из процесса → решение, черновик контракта, политика с тестами, заявка в ИТ | 4, 6 |
-| [architecture/policy-author](architecture/policy-author.md) | политика из правила | правило словами → Cedar, тесты, матрица «до → после» | 2 |
-| [architecture/levels-audit](architecture/levels-audit.md) | аудит доработок ядра | доработки системы → уровни A–D, балл долга, неиспользуемое, отчёт | 8 |
-| [architecture/remediation-plan](architecture/remediation-plan.md) | план вывода долга | аудит → план Get Clean по годам | 8 |
-| [architecture/vendor-update-check](architecture/vendor-update-check.md) | проверка перед обновлением вендора | новый релиз → затронутые доработки и операции, план прогона | 8 |
+| [architecture/levels-audit](architecture/levels-audit/README.md) | аудит доработок ядра | [universal](architecture/levels-audit/universal.md) | 8 |
+| [architecture/operation-from-request](architecture/operation-from-request/README.md) | запрос → операция | [universal](architecture/operation-from-request/universal.md) | 4, 6 |
+| [architecture/policy-author](architecture/policy-author/README.md) | политика из правила | [universal](architecture/policy-author/universal.md) | 2 |
+| [architecture/remediation-plan](architecture/remediation-plan/README.md) | план вывода долга | [universal](architecture/remediation-plan/universal.md) | 8 |
+| [architecture/vendor-update-check](architecture/vendor-update-check/README.md) | проверка перед обновлением вендора | [universal](architecture/vendor-update-check/universal.md) | 8 |
 | **Сборка** | | | |
-| [build/adapter-1c-operation](build/adapter-1c-operation.md) | операция адаптера 1С | контракт → расширение 1С: HTTP-сервис, проверки, идемпотентность, outbox, тесты поведения | 4, 7 |
-| [build/employee-app](build/employee-app.md) | приложение сотрудника | задача сотрудника → приложение на открытых операциях, карточка приложения | 6 |
-| [build/skill](build/skill.md) | навык роли | процесс роли → навык: шаги, операции, инструкции | 5 |
+| [build/adapter-operation](build/adapter-operation/README.md) | операция адаптера системы ядра (сейчас – вариант для 1С) | [1c-http-service](build/adapter-operation/1c-http-service.md) | 4, 7 |
+| [build/employee-app](build/employee-app/README.md) | приложение сотрудника | [universal](build/employee-app/universal.md) | 6 |
+| [build/skill](build/skill/README.md) | навык роли | [universal](build/skill/universal.md) | 5 |
+| **Ландшафт** | | | |
+| [landscape/doc-status](landscape/doc-status/README.md) | отчёт о свежести | [universal](landscape/doc-status/universal.md) | 1, 9 |
+| [landscape/interview](landscape/interview/README.md) | закрыть пробелы интервью | [universal](landscape/interview/universal.md) | 1 |
+| [landscape/repo-docs](landscape/repo-docs/README.md) | первое описание репозитория | [universal](landscape/repo-docs/universal.md) | 1 |
+| [landscape/repo-refresh](landscape/repo-refresh/README.md) | обновить описание по изменениям кода | [universal](landscape/repo-refresh/universal.md) | 1, 9 |
+| [landscape/system](landscape/system/README.md) | собрать уровень системы | [universal](landscape/system/universal.md) | 1 |
+| [landscape/verify-integrations](landscape/verify-integrations/README.md) | сверить поток между двумя системами | [universal](landscape/verify-integrations/universal.md) | 1 |
+| **Процессы** | | | |
+| [processes/describe](processes/describe/README.md) | описать процесс L3 | [universal](processes/describe/universal.md) | 1б |
+| [processes/gap](processes/gap/README.md) | разрыв «система ↔ люди» | [universal](processes/gap/universal.md) | 1б, 6 |
+| [processes/interview](processes/interview/README.md) | как идёт на деле | [universal](processes/interview/universal.md) | 1б |
+| [processes/link-operations](processes/link-operations/README.md) | связать шаги с операциями и инструкциями | [universal](processes/link-operations/universal.md) | 1б, 4 |
+| [processes/map](processes/map/README.md) | карта процессов домена | [universal](processes/map/universal.md) | 1б |
+| [processes/review-pack](processes/review-pack/README.md) | встреча с бизнесом | [universal](processes/review-pack/universal.md) | 1б |
 | **Ревью** | | | |
-| [review/contract](review/contract.md) | ревью контракта | merge request контракта → замечания по spec, вердикт | 4, 6 |
-| [review/policy](review/policy.md) | ревью политик | merge request политик → тесты, матрица, замечания, вердикт | 2, 9 |
+| [review/contract](review/contract/README.md) | ревью контракта | [universal](review/contract/universal.md) | 4, 6 |
+| [review/policy](review/policy/README.md) | ревью политик | [universal](review/policy/universal.md) | 2, 9 |
+
+**Ждём варианты** под свои системы и специфику, например: описание выгрузки конфигурации 1С (`landscape/repo-docs/1c-config`), микросервисов (`…/microservices`), адаптер для систем не на 1С (`build/adapter-operation/rest-service`), процесс по интервью без доступа к системе (`processes/describe/from-interviews`).
 
 ## Цепочки
 
 | Задача | Порядок |
 |---|---|
-| Пилот с нуля | `repo-docs` по репозиториям → `system` → `verify-integrations` → `map` → `describe` → `review-pack` → `link-operations` → `operation-from-request` → `adapter-1c-operation` → `policy-author` → `skill` |
-| Сотрудник упёрся в границу | `operation-from-request` → (`adapter-1c-operation`) → `policy-author` → `review/contract`, `review/policy` |
+| Пилот с нуля | `repo-docs` по репозиториям → `system` → `verify-integrations` → `map` → `describe` → `review-pack` → `link-operations` → `operation-from-request` → `adapter-operation` → `policy-author` → `skill` |
+| Сотрудник упёрся в границу | `operation-from-request` → (`adapter-operation`) → `policy-author` → `review/contract`, `review/policy` |
 | Новый релиз вендора | `vendor-update-check` → прогон контрактов → `repo-refresh` |
 | Квартал | `doc-status` → `repo-refresh` по отставшим → `levels-audit` → пересмотр доступа агентов (`spec/agents`) |

@@ -52,4 +52,4 @@ when {
 ## Как сделать
 
 - Схема сущностей и действий, режимы, тесты – [spec/policy](../spec/policy/README.md).
-- Агенты: [правило словами → Cedar](../prompts/architecture/policy-author.md) · [ревью правила](../prompts/review/policy.md).
+- Агенты: [правило словами → Cedar](../prompts/architecture/policy-author/README.md) · [ревью правила](../prompts/review/policy/README.md).

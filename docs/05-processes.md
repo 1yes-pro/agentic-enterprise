@@ -67,4 +67,4 @@ flowchart LR
 ## Как сделать
 
 - Уровни, карточки направления и процесса, роли, пакет ревью – [spec/processes](../spec/processes/README.md). Формат карточек взят из практики 1Yes – вики бизнес-процессов; методология добавляет шаги со связью с операциями шлюза.
-- Агенты: [карта процессов](../prompts/processes/map.md) · [описать процесс](../prompts/processes/describe.md) · [пакет ревью](../prompts/processes/review-pack.md) · [вопросы для интервью](../prompts/processes/interview.md) · [разрыв «система ↔ люди»](../prompts/processes/gap.md) · [связать шаги с операциями](../prompts/processes/link-operations.md).
+- Агенты: [карта процессов](../prompts/processes/map/README.md) · [описать процесс](../prompts/processes/describe/README.md) · [пакет ревью](../prompts/processes/review-pack/README.md) · [вопросы для интервью](../prompts/processes/interview/README.md) · [разрыв «система ↔ люди»](../prompts/processes/gap/README.md) · [связать шаги с операциями](../prompts/processes/link-operations/README.md).

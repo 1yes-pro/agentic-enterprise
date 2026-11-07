@@ -146,12 +146,12 @@ landscape/
 Правила:
 
 - Поток описывается **один раз**: между системами – в карте ландшафта, внутри – в `internal-deps.md`. Подробности контракта – в `extension-points.md` обеих сторон, карта на них ссылается.
-- Строка **устарела**, если после её сверки метка доков любого из двух репозиториев сдвинулась. Устаревшие строки перечисляет `DOC-STATUS.md`; перепроверка – промптом [verify-integrations](../../prompts/landscape/verify-integrations.md).
+- Строка **устарела**, если после её сверки метка доков любого из двух репозиториев сдвинулась. Устаревшие строки перечисляет `DOC-STATUS.md`; перепроверка – промптом [verify-integrations](../../prompts/landscape/verify-integrations/README.md).
 - Обходные пути тоже потоки: прямое чтение чужой базы, общая учётка, выгрузка в файл. Их видно только в коде и конфигурации – искать там же.
 
 ## 6. Свежесть
 
-`DOC-STATUS.md` генерирует скрипт или агент ([doc-status](../../prompts/landscape/doc-status.md)); вход – карточки `catalog/*.yaml`, клоны и метки в шапках.
+`DOC-STATUS.md` генерирует скрипт или агент ([doc-status](../../prompts/landscape/doc-status/README.md)); вход – карточки `catalog/*.yaml`, клоны и метки в шапках.
 
 | Колонка | Как считается |
 |---|---|
@@ -216,11 +216,11 @@ landscape/
 
 | Событие | Что делает агент | Кто принимает |
 |---|---|---|
-| первое описание репозитория | [repo-docs](../../prompts/landscape/repo-docs.md) | владелец системы – merge request в репозиторий доков |
-| слияние в ветку прода или по расписанию | [doc-status](../../prompts/landscape/doc-status.md) → [repo-refresh](../../prompts/landscape/repo-refresh.md) для `обновить` | владелец системы |
-| изменились описания репозиториев системы | [system](../../prompts/landscape/system.md) | владелец системы |
-| сдвинулась метка стороны интеграции | [verify-integrations](../../prompts/landscape/verify-integrations.md) | владельцы обеих систем |
-| накопились `Нужно интервью` | [interview](../../prompts/landscape/interview.md) → встреча 30–45 минут | владелец системы |
+| первое описание репозитория | [repo-docs](../../prompts/landscape/repo-docs/README.md) | владелец системы – merge request в репозиторий доков |
+| слияние в ветку прода или по расписанию | [doc-status](../../prompts/landscape/doc-status/README.md) → [repo-refresh](../../prompts/landscape/repo-refresh/README.md) для `обновить` | владелец системы |
+| изменились описания репозиториев системы | [system](../../prompts/landscape/system/README.md) | владелец системы |
+| сдвинулась метка стороны интеграции | [verify-integrations](../../prompts/landscape/verify-integrations/README.md) | владельцы обеих систем |
+| накопились `Нужно интервью` | [interview](../../prompts/landscape/interview/README.md) → встреча 30–45 минут | владелец системы |
 
 Агент коммитит только в ветку merge request репозитория доков. Продуктовый код, рабочие базы и контуры он не меняет.
 

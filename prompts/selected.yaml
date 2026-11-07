@@ -1,0 +1,34 @@
+# Какой вариант промпта использовать для каждой задачи.
+# В своём форке меняйте значения: имя варианта из папки задачи или путь к своему файлу.
+# Нет записи – вариант по умолчанию.
+
+# architecture
+architecture/levels-audit: universal
+architecture/operation-from-request: universal
+architecture/policy-author: universal
+architecture/remediation-plan: universal
+architecture/vendor-update-check: universal
+# build
+build/adapter-operation: 1c-http-service
+build/employee-app: universal
+build/skill: universal
+# landscape
+landscape/doc-status: universal
+landscape/interview: universal
+landscape/repo-docs: universal
+landscape/repo-refresh: universal
+landscape/system: universal
+landscape/verify-integrations: universal
+# processes
+processes/describe: universal
+processes/gap: universal
+processes/interview: universal
+processes/link-operations: universal
+processes/map: universal
+processes/review-pack: universal
+# review
+review/contract: universal
+review/policy: universal
+
+# Пример своего варианта:
+# processes/describe: ./custom/describe-from-interviews.md

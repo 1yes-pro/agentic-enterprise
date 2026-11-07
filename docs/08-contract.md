@@ -64,4 +64,4 @@ flowchart LR
 ## Как сделать
 
 - Формат `x-behavior`, статусы, связь с MCP – [spec/contract](../spec/contract/README.md).
-- Агенты: [ревью контракта](../prompts/review/contract.md).
+- Агенты: [ревью контракта](../prompts/review/contract/README.md).

@@ -23,28 +23,28 @@ flowchart LR
 
 | Шаг | Промпт | Результат | Принимает |
 |---|---|---|---|
-| 1 | [repo-docs](prompts/landscape/repo-docs.md) – по каждому репозиторию | 7 файлов на репозиторий, метка коммита | владелец системы |
-| 2 | [system](prompts/landscape/system.md) – по каждой системе | состав, внутренние связи, доработки | архитектор |
-| 3 | [verify-integrations](prompts/landscape/verify-integrations.md) – по каждой связи | карта интеграций, обходы | архитектор |
-| 4 | [interview](prompts/landscape/interview.md) | вопросы владельцам → ответы в файлах | владельцы |
-| 5 | [doc-status](prompts/landscape/doc-status.md) | отчёт о свежести – включить по расписанию | ИТ |
+| 1 | [repo-docs](prompts/landscape/repo-docs/README.md) – по каждому репозиторию | 7 файлов на репозиторий, метка коммита | владелец системы |
+| 2 | [system](prompts/landscape/system/README.md) – по каждой системе | состав, внутренние связи, доработки | архитектор |
+| 3 | [verify-integrations](prompts/landscape/verify-integrations/README.md) – по каждой связи | карта интеграций, обходы | архитектор |
+| 4 | [interview](prompts/landscape/interview/README.md) | вопросы владельцам → ответы в файлах | владельцы |
+| 5 | [doc-status](prompts/landscape/doc-status/README.md) | отчёт о свежести – включить по расписанию | ИТ |
 
 ## Неделя 2 · Процессы, долг, первая операция
 
 | Шаг | Промпт | Результат | Принимает |
 |---|---|---|---|
-| 6 | [map](prompts/processes/map.md) → [describe](prompts/processes/describe.md) | процессы домена до L3 с доказательствами | архитектор |
-| 7 | [review-pack](prompts/processes/review-pack.md) | пакеты на встречи с бизнесом; после встреч – статус «подтверждён» | владельцы процессов |
-| 8 | [gap](prompts/processes/gap.md) | разрыв «система ↔ люди»: кандидаты на агентов с ценой | бизнес + ИТ |
-| 9 | [levels-audit](prompts/architecture/levels-audit.md) | доработки A–D, балл долга, неиспользуемое | ИТ |
-| 10 | [operation-from-request](prompts/architecture/operation-from-request.md) – по первому кандидату | операция, контракт, класс данных, заявка | ИТ |
-| 11 | [policy-author](prompts/architecture/policy-author.md) | политика Cedar с тестами в режиме «только журнал» | безопасность |
+| 6 | [map](prompts/processes/map/README.md) → [describe](prompts/processes/describe/README.md) | процессы домена до L3 с доказательствами | архитектор |
+| 7 | [review-pack](prompts/processes/review-pack/README.md) | пакеты на встречи с бизнесом; после встреч – статус «подтверждён» | владельцы процессов |
+| 8 | [gap](prompts/processes/gap/README.md) | разрыв «система ↔ люди»: кандидаты на агентов с ценой | бизнес + ИТ |
+| 9 | [levels-audit](prompts/architecture/levels-audit/README.md) | доработки A–D, балл долга, неиспользуемое | ИТ |
+| 10 | [operation-from-request](prompts/architecture/operation-from-request/README.md) – по первому кандидату | операция, контракт, класс данных, заявка | ИТ |
+| 11 | [policy-author](prompts/architecture/policy-author/README.md) | политика Cedar с тестами в режиме «только журнал» | безопасность |
 
 ## Итог двух недель
 
 - Ландшафт пилота описан и сам следит за свежестью.
 - Процессы пилота подтверждены бизнесом, разрыв превращён в очередь кандидатов.
 - Долг ядра посчитан.
-- Первая операция шлюза с контрактом и политикой готова к сборке ([adapter-1c-operation](prompts/build/adapter-1c-operation.md)).
+- Первая операция шлюза с контрактом и политикой готова к сборке ([adapter-operation](prompts/build/adapter-operation/README.md)).
 
 Дальше – этапы 2–9 [чеклиста](CHECKLIST.md).

@@ -56,4 +56,4 @@ flowchart LR
 ## Как сделать
 
 - Формат трёх уровней, шаблоны файлов, свежесть – [spec/landscape](../spec/landscape/README.md).
-- Агенты: [описать репозиторий](../prompts/landscape/repo-docs.md) · [обновить](../prompts/landscape/repo-refresh.md) · [собрать систему](../prompts/landscape/system.md) · [сверить интеграцию](../prompts/landscape/verify-integrations.md) · [отчёт о свежести](../prompts/landscape/doc-status.md) · [вопросы для интервью](../prompts/landscape/interview.md).
+- Агенты: [описать репозиторий](../prompts/landscape/repo-docs/README.md) · [обновить](../prompts/landscape/repo-refresh/README.md) · [собрать систему](../prompts/landscape/system/README.md) · [сверить интеграцию](../prompts/landscape/verify-integrations/README.md) · [отчёт о свежести](../prompts/landscape/doc-status/README.md) · [вопросы для интервью](../prompts/landscape/interview/README.md).

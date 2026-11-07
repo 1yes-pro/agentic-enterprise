@@ -57,10 +57,10 @@
 
 | Что | Для кого |
 |---|---|
-| <img src="assets/icons/lamp.svg" width="24" height="24" align="absmiddle"> **[Концепция](docs/)** – 17 коротких глав | ИТ-директор, архитектор, бизнес |
+| <img src="assets/icons/lamp.svg" width="24" height="24" align="absmiddle"> **[Концепция](docs)** – 17 коротких глав | ИТ-директор, архитектор, бизнес |
 | <img src="assets/icons/check-filled.svg" width="24" height="24" align="absmiddle"> **[Чеклист](CHECKLIST.md)** – этапы проекта перехода | руководитель проекта |
-| <img src="assets/icons/requirements.svg" width="24" height="24" align="absmiddle"> **[Спецификация](spec/)** – форматы, критерии, метрики | команда внедрения |
-| <img src="assets/icons/magic.svg" width="24" height="24" align="absmiddle"> **[Промпты агентов](prompts/)** – готовые инструкции для Claude Code, Codex и любых агентов | агенты |
+| <img src="assets/icons/requirements.svg" width="24" height="24" align="absmiddle"> **[Спецификация](spec)** – форматы, критерии, метрики | команда внедрения |
+| <img src="assets/icons/magic.svg" width="24" height="24" align="absmiddle"> **[Промпты агентов](prompts)** – готовые инструкции для Claude Code, Codex и любых агентов | агенты |
 
 ```mermaid
 flowchart LR
@@ -129,7 +129,7 @@ flowchart LR
 
 | Компонент | Место в методологии | |
 |---|---|---|
-| [Примеры](examples/) | ландшафт, процесс, аудит доработок, контракт операции, политики доступа | здесь |
+| [Примеры](examples) | ландшафт, процесс, аудит доработок, контракт операции, политики доступа | здесь |
 | **Agentic UI** от 1Yes | рабочее место сотрудника: чат с агентом и приложения под него – [глава 11](docs/11-agents.md) | готовится |
 | **engine** от 1Yes | поведение конфигурации 1С для контракта – [глава 8](docs/08-contract.md) | готовится |
 | **skills** от 1Yes | навыки агентов по ролям – [глава 11](docs/11-agents.md) | готовится |

@@ -13,7 +13,7 @@
 | [role-registry.schema.json](role-registry.schema.json) | JSON Schema реестра ролей (`roles.yaml`) |
 | [review-pack.template.md](review-pack.template.md) | шаблон пакета ревью и протокола встречи |
 
-Промпты агентов: [карта](../../prompts/processes/map.md) · [описание](../../prompts/processes/describe.md) · [пакет ревью](../../prompts/processes/review-pack.md) · [интервью](../../prompts/processes/interview.md) · [разрыв](../../prompts/processes/gap.md) · [связь с операциями](../../prompts/processes/link-operations.md). Пример – [examples/processes/](../../examples/processes/).
+Промпты агентов: [карта](../../prompts/processes/map/README.md) · [описание](../../prompts/processes/describe/README.md) · [пакет ревью](../../prompts/processes/review-pack/README.md) · [интервью](../../prompts/processes/interview/README.md) · [разрыв](../../prompts/processes/gap/README.md) · [связь с операциями](../../prompts/processes/link-operations/README.md). Пример – [examples/processes/](../../examples/processes).
 
 ## 1. Уровни L0–L5
 
@@ -117,7 +117,7 @@ processes/
 
 ### 3.1. Шаг L4 (`steps`, расширение)
 
-Шаги основного пути и вариантов из `alternatives`, по порядку; шаг варианта – с условием в `name`. Нужен, чтобы связать процесс с операциями шлюза и инструкциями агентов; заполняет [link-operations](../../prompts/processes/link-operations.md).
+Шаги основного пути и вариантов из `alternatives`, по порядку; шаг варианта – с условием в `name`. Нужен, чтобы связать процесс с операциями шлюза и инструкциями агентов; заполняет [link-operations](../../prompts/processes/link-operations/README.md).
 
 | Поле | Обяз. | Что |
 |---|---|---|
@@ -285,7 +285,7 @@ stateDiagram-v2
 | `core_change` | без изменения ядра не решить – через ИТ, с уровнем доработки ([уровни](../levels/README.md)) |
 | `none` | разрыв осознанный |
 
-Кандидаты `agent`, `employee_app`, `gateway_operation` уходят в процесс «запрос → операция» ([промпт](../../prompts/architecture/operation-from-request.md)).
+Кандидаты `agent`, `employee_app`, `gateway_operation` уходят в процесс «запрос → операция» ([промпт](../../prompts/architecture/operation-from-request/README.md)).
 
 ## 11. Связь L4 → операции, L5 → инструкции
 

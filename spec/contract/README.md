@@ -55,7 +55,7 @@
 - `send` – указан `externalChannel`.
 - `deprecated` – есть `successor` и `sunset`.
 
-Правила, которые схема не проверяет (ревью – [prompts/review/contract.md](../../prompts/review/contract.md)):
+Правила, которые схема не проверяет (ревью – [prompts/review/contract.md](../../prompts/review/contract/README.md)):
 
 | Правило | Почему |
 |---|---|

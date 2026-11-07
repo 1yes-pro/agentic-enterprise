@@ -1,33 +1,33 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="262" viewBox="0 0 1200 262" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
 <rect width="1200" height="262" rx="20" fill="#ffffff"/>
-<defs><marker id="alight" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0088ff"/></marker><marker id="llight" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#009646"/></marker></defs>
-<rect x="30" y="24" width="252" height="118" rx="16" fill="#f2f5f6" stroke="#d5dde1"/>
-<circle cx="60" cy="56" r="15" fill="#0088ff"/>
-<text x="60" y="62" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">1</text>
-<text x="86" y="63" font-size="19" font-weight="700" fill="#262d30">Обследование</text>
-<text x="52" y="98" font-size="15" fill="#55636b">ландшафт и процессы</text>
-<text x="52" y="120" font-size="15" fill="#55636b">«как есть», долг ядра</text>
-<line x1="288" y1="83.0" x2="318" y2="83.0" stroke="#0088ff" stroke-width="2.5" marker-end="url(#alight)"/>
-<rect x="326" y="24" width="252" height="118" rx="16" fill="#f2f5f6" stroke="#d5dde1"/>
-<circle cx="356" cy="56" r="15" fill="#0088ff"/>
-<text x="356" y="62" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">2</text>
-<text x="382" y="63" font-size="19" font-weight="700" fill="#262d30">План трансформации</text>
-<text x="348" y="98" font-size="15" fill="#55636b">цели в цифрах, правила</text>
-<text x="348" y="120" font-size="15" fill="#55636b">данных, очередь агентов</text>
-<line x1="584" y1="83.0" x2="614" y2="83.0" stroke="#0088ff" stroke-width="2.5" marker-end="url(#alight)"/>
-<rect x="622" y="24" width="252" height="118" rx="16" fill="#f2f5f6" stroke="#d5dde1"/>
-<circle cx="652" cy="56" r="15" fill="#0088ff"/>
-<text x="652" y="62" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">3</text>
-<text x="678" y="63" font-size="19" font-weight="700" fill="#262d30">Трансформация</text>
-<text x="644" y="98" font-size="15" fill="#55636b">шлюзы, агенты, навыки,</text>
-<text x="644" y="120" font-size="15" fill="#55636b">каталог приложений</text>
-<line x1="880" y1="83.0" x2="910" y2="83.0" stroke="#0088ff" stroke-width="2.5" marker-end="url(#alight)"/>
-<rect x="918" y="24" width="252" height="118" rx="16" fill="#f2f5f6" stroke="#d5dde1"/>
-<circle cx="948" cy="56" r="15" fill="#0088ff"/>
-<text x="948" y="62" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">4</text>
-<text x="974" y="63" font-size="19" font-weight="700" fill="#262d30">Эксплуатация</text>
-<text x="940" y="98" font-size="15" fill="#55636b">свежесть, пересмотр</text>
-<text x="940" y="120" font-size="15" fill="#55636b">доступа, метрики</text>
-<path d="M1044 148 C 1044 204, 156 204, 156 152" fill="none" stroke="#009646" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#llight)"/>
-<text x="600" y="234" text-anchor="middle" font-size="16" font-weight="600" fill="#009646">улучшение: следующий домен, новые агенты, долг ядра ниже</text>
+<defs><marker id="alight" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#262d30"/></marker><marker id="llight" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#79c621"/></marker></defs>
+<rect x="30" y="24" width="252" height="118" rx="16" fill="#f2f6f7" stroke="#cfdbe1"/>
+<circle cx="60" cy="56" r="15" fill="#262d30"/>
+<text x="60" y="62" text-anchor="middle" font-size="16" font-weight="700" fill="#abee5e">1</text>
+<text x="86" y="63" font-size="17.5" font-weight="700" fill="#262d30">Обследование</text>
+<text x="52" y="98" font-size="15" fill="#4d5a62">ландшафт и процессы</text>
+<text x="52" y="120" font-size="15" fill="#4d5a62">«как есть», долг ядра</text>
+<line x1="288" y1="83.0" x2="318" y2="83.0" stroke="#262d30" stroke-width="2.5" marker-end="url(#alight)"/>
+<rect x="326" y="24" width="252" height="118" rx="16" fill="#f2f6f7" stroke="#cfdbe1"/>
+<circle cx="356" cy="56" r="15" fill="#262d30"/>
+<text x="356" y="62" text-anchor="middle" font-size="16" font-weight="700" fill="#abee5e">2</text>
+<text x="382" y="63" font-size="17.5" font-weight="700" fill="#262d30">План трансформации</text>
+<text x="348" y="98" font-size="15" fill="#4d5a62">цели в цифрах, правила</text>
+<text x="348" y="120" font-size="15" fill="#4d5a62">данных, очередь агентов</text>
+<line x1="584" y1="83.0" x2="614" y2="83.0" stroke="#262d30" stroke-width="2.5" marker-end="url(#alight)"/>
+<rect x="622" y="24" width="252" height="118" rx="16" fill="#f2f6f7" stroke="#cfdbe1"/>
+<circle cx="652" cy="56" r="15" fill="#262d30"/>
+<text x="652" y="62" text-anchor="middle" font-size="16" font-weight="700" fill="#abee5e">3</text>
+<text x="678" y="63" font-size="17.5" font-weight="700" fill="#262d30">Трансформация</text>
+<text x="644" y="98" font-size="15" fill="#4d5a62">шлюзы, агенты, навыки,</text>
+<text x="644" y="120" font-size="15" fill="#4d5a62">каталог приложений</text>
+<line x1="880" y1="83.0" x2="910" y2="83.0" stroke="#262d30" stroke-width="2.5" marker-end="url(#alight)"/>
+<rect x="918" y="24" width="252" height="118" rx="16" fill="#f2f6f7" stroke="#cfdbe1"/>
+<circle cx="948" cy="56" r="15" fill="#262d30"/>
+<text x="948" y="62" text-anchor="middle" font-size="16" font-weight="700" fill="#abee5e">4</text>
+<text x="974" y="63" font-size="17.5" font-weight="700" fill="#262d30">Эксплуатация</text>
+<text x="940" y="98" font-size="15" fill="#4d5a62">свежесть, пересмотр</text>
+<text x="940" y="120" font-size="15" fill="#4d5a62">доступа, метрики</text>
+<path d="M1044 148 C 1044 204, 156 204, 156 152" fill="none" stroke="#79c621" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#llight)"/>
+<text x="600" y="234" text-anchor="middle" font-size="16" font-weight="600" fill="#262d30">улучшение: следующий домен, новые агенты, долг ядра ниже</text>
 </svg>

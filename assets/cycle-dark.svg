@@ -1,33 +1,33 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="262" viewBox="0 0 1200 262" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
 <rect width="1200" height="262" rx="20" fill="#111516"/>
-<defs><marker id="adark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0088ff"/></marker><marker id="ldark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2fbf6f"/></marker></defs>
+<defs><marker id="adark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#abee5e"/></marker><marker id="ldark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#abee5e"/></marker></defs>
 <rect x="30" y="24" width="252" height="118" rx="16" fill="#1c2123" stroke="#353e43"/>
-<circle cx="60" cy="56" r="15" fill="#0088ff"/>
-<text x="60" y="62" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">1</text>
-<text x="86" y="63" font-size="19" font-weight="700" fill="#e4eaed">Обследование</text>
+<circle cx="60" cy="56" r="15" fill="#abee5e"/>
+<text x="60" y="62" text-anchor="middle" font-size="16" font-weight="700" fill="#111516">1</text>
+<text x="86" y="63" font-size="17.5" font-weight="700" fill="#e4eaed">Обследование</text>
 <text x="52" y="98" font-size="15" fill="#aebbc2">ландшафт и процессы</text>
 <text x="52" y="120" font-size="15" fill="#aebbc2">«как есть», долг ядра</text>
-<line x1="288" y1="83.0" x2="318" y2="83.0" stroke="#0088ff" stroke-width="2.5" marker-end="url(#adark)"/>
+<line x1="288" y1="83.0" x2="318" y2="83.0" stroke="#abee5e" stroke-width="2.5" marker-end="url(#adark)"/>
 <rect x="326" y="24" width="252" height="118" rx="16" fill="#1c2123" stroke="#353e43"/>
-<circle cx="356" cy="56" r="15" fill="#0088ff"/>
-<text x="356" y="62" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">2</text>
-<text x="382" y="63" font-size="19" font-weight="700" fill="#e4eaed">План трансформации</text>
+<circle cx="356" cy="56" r="15" fill="#abee5e"/>
+<text x="356" y="62" text-anchor="middle" font-size="16" font-weight="700" fill="#111516">2</text>
+<text x="382" y="63" font-size="17.5" font-weight="700" fill="#e4eaed">План трансформации</text>
 <text x="348" y="98" font-size="15" fill="#aebbc2">цели в цифрах, правила</text>
 <text x="348" y="120" font-size="15" fill="#aebbc2">данных, очередь агентов</text>
-<line x1="584" y1="83.0" x2="614" y2="83.0" stroke="#0088ff" stroke-width="2.5" marker-end="url(#adark)"/>
+<line x1="584" y1="83.0" x2="614" y2="83.0" stroke="#abee5e" stroke-width="2.5" marker-end="url(#adark)"/>
 <rect x="622" y="24" width="252" height="118" rx="16" fill="#1c2123" stroke="#353e43"/>
-<circle cx="652" cy="56" r="15" fill="#0088ff"/>
-<text x="652" y="62" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">3</text>
-<text x="678" y="63" font-size="19" font-weight="700" fill="#e4eaed">Трансформация</text>
+<circle cx="652" cy="56" r="15" fill="#abee5e"/>
+<text x="652" y="62" text-anchor="middle" font-size="16" font-weight="700" fill="#111516">3</text>
+<text x="678" y="63" font-size="17.5" font-weight="700" fill="#e4eaed">Трансформация</text>
 <text x="644" y="98" font-size="15" fill="#aebbc2">шлюзы, агенты, навыки,</text>
 <text x="644" y="120" font-size="15" fill="#aebbc2">каталог приложений</text>
-<line x1="880" y1="83.0" x2="910" y2="83.0" stroke="#0088ff" stroke-width="2.5" marker-end="url(#adark)"/>
+<line x1="880" y1="83.0" x2="910" y2="83.0" stroke="#abee5e" stroke-width="2.5" marker-end="url(#adark)"/>
 <rect x="918" y="24" width="252" height="118" rx="16" fill="#1c2123" stroke="#353e43"/>
-<circle cx="948" cy="56" r="15" fill="#0088ff"/>
-<text x="948" y="62" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">4</text>
-<text x="974" y="63" font-size="19" font-weight="700" fill="#e4eaed">Эксплуатация</text>
+<circle cx="948" cy="56" r="15" fill="#abee5e"/>
+<text x="948" y="62" text-anchor="middle" font-size="16" font-weight="700" fill="#111516">4</text>
+<text x="974" y="63" font-size="17.5" font-weight="700" fill="#e4eaed">Эксплуатация</text>
 <text x="940" y="98" font-size="15" fill="#aebbc2">свежесть, пересмотр</text>
 <text x="940" y="120" font-size="15" fill="#aebbc2">доступа, метрики</text>
-<path d="M1044 148 C 1044 204, 156 204, 156 152" fill="none" stroke="#2fbf6f" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#ldark)"/>
-<text x="600" y="234" text-anchor="middle" font-size="16" font-weight="600" fill="#2fbf6f">улучшение: следующий домен, новые агенты, долг ядра ниже</text>
+<path d="M1044 148 C 1044 204, 156 204, 156 152" fill="none" stroke="#abee5e" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#ldark)"/>
+<text x="600" y="234" text-anchor="middle" font-size="16" font-weight="600" fill="#e4eaed">улучшение: следующий домен, новые агенты, долг ядра ниже</text>
 </svg>

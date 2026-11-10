@@ -63,14 +63,10 @@
 | <img src="assets/icons/requirements.svg" width="24" height="24" align="absmiddle"> **[Спецификация](spec)** – форматы, критерии, метрики | команда внедрения |
 | <img src="assets/icons/magic.svg" width="24" height="24" align="absmiddle"> **[Промпты агентов](prompts)** – готовые инструкции для Claude Code, Codex и любых агентов | агенты |
 
-```mermaid
-flowchart LR
-  C["Концепция<br/>понять"] --> L["Чеклист<br/>спланировать"]
-  L --> A["Агенты по промптам<br/>построить основу"]
-  A --> S["Основа<br/>системы · процессы<br/>операции · правила"]
-  S --> P["Агенты поддерживают<br/>обновляют · сверяют · проверяют"]
-  P --> S
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/flow-dark.svg">
+  <img alt="Концепция → чеклист → агенты по промптам строят основу (системы, процессы, операции, правила) → агенты её поддерживают: обновляют, сверяют, проверяют" src="assets/flow-light.svg">
+</picture>
 
 ---
 

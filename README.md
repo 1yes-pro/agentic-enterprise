@@ -40,6 +40,7 @@
 |---|---|
 | <img src="assets/icons/profile.svg" width="24" height="24" align="absmiddle"> **Сотрудник** | инструмент сегодня, а не через месяц |
 | <img src="assets/icons/lock.svg" width="24" height="24" align="absmiddle"> **ИТ** | контроль вместо запретов и теневых выгрузок |
+| <img src="assets/icons/eye.svg" width="24" height="24" align="absmiddle"> **ИБ** | размечает данные по классам прямо на шлюзах и выбирает, какой модели какие данные можно: чувствительное уходит только моделям на серверах компании – [глава 10](docs/10-data-classes.md) |
 | <img src="assets/icons/process.svg" width="24" height="24" align="absmiddle"> **Руководитель** | быстро, гибко и недорого: новая потребность бизнеса закрывается за дни, а не кварталы |
 
 ## Откуда это

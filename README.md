@@ -1,4 +1,7 @@
-# Agentic Enterprise
+<h1><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/logo/logo-dark.svg">
+  <img alt="Agentic Enterprise" src="assets/logo/logo-light.svg" height="48">
+</picture></h1>
 
 ### Методология перехода к агентному предприятию – от обследования до эксплуатации и улучшения.
 

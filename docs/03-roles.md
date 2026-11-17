@@ -6,6 +6,9 @@
 | <img src="../assets/icons/profile.svg" width="24" height="24" align="absmiddle"> **Сотрудник** | любой пользователь | работает с агентом, собирает себе приложение из того, что открыл ИТ |
 | <img src="../assets/icons/service.svg" width="24" height="24" align="absmiddle"> **Профи** | интегратор или внутренняя команда | делает сложные сервисы через те же шлюзы, выносит доработки из учётной системы |
 | <img src="../assets/icons/pen.svg" width="24" height="24" align="absmiddle"> **Архитектор** | человек или агент | готовит изменения шлюзов, контрактов и адаптеров |
+| <img src="../assets/icons/eye.svg" width="24" height="24" align="absmiddle"> **Стюард данных** | безопасность или владелец данных от бизнеса | утверждает и пересматривает классы данных операций, разбирает находки фильтра ([глава 10](10-data-classes.md)) |
+| <img src="../assets/icons/requirements.svg" width="24" height="24" align="absmiddle"> **Владелец инструкции** | обычно от бизнеса | отвечает за определение показателя и контрольные вопросы к нему ([глава 17](17-quality.md)) |
+| <img src="../assets/icons/dobule-profile.svg" width="24" height="24" align="absmiddle"> **Опорный сотрудник** | сотрудник отдела | помогает коллегам собирать приложения, первым разбирает их запросы ([глава 18](18-adoption.md)) |
 
 ```mermaid
 flowchart TB
